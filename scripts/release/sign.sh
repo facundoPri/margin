@@ -49,7 +49,10 @@ fi
 
 # The current feed and its blob sha (publish.sh replaces exactly that blob).
 feed_api="https://api.github.com/repos/$releases_repo/contents/appcast.xml?ref=main"
-status="$(curl -sS -o "$work/appcast.xml" -w '%{http_code}' -H 'Accept: application/vnd.github.raw' "$feed_api")"
+auth=()
+[[ -n "${GH_TOKEN:-}" ]] && auth=(-H @-)
+status="$(printf 'Authorization: Bearer %s\n' "${GH_TOKEN:-}" \
+  | curl -sS -o "$work/appcast.xml" -w '%{http_code}' -H 'Accept: application/vnd.github.raw' ${auth[@]+"${auth[@]}"} "$feed_api")"
 case "$status" in
   200)
     git hash-object "$work/appcast.xml" > "$dir/base-sha"
