@@ -1,0 +1,10 @@
+/target
+.DS_Store
+/dist
+/artifacts/tmp
+__pycache__/
+# Site (Astro + Wrangler)
+/site/node_modules/
+/site/dist/
+/site/.astro/
+/site/.wrangler/

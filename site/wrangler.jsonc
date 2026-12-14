@@ -1,0 +1,17 @@
+{
+  // Assets-only Worker: no Worker script, Cloudflare serves the static build.
+  // Deploy with `npm run deploy` (astro build && wrangler deploy).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "margin",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Custom Domain: Cloudflare creates the DNS record and a certificate for
+  // this hostname. See docs/apps-subdomain.md.
+  "routes": [{ "pattern": "margin.apps.facundopri.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

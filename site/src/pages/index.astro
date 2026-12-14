@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import MathSection from '../components/MathSection.astro';
+import Summon from '../components/Summon.astro';
+import Themes from '../components/Themes.astro';
+import Tasks from '../components/Tasks.astro';
+import Screens from '../components/Screens.astro';
+import Install from '../components/Install.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Margin: a Mac scratchpad that does the math in the margin"
+  description="Free floating notes app for Mac. Write in Markdown and every calculation gets its answer in the margin. ⌃⌘N brings it up over any app. Apple Silicon, macOS 13 or later."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <MathSection />
+    <Summon />
+    <Themes />
+    <Tasks />
+    <Screens />
+    <Install />
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/page.ts';
+  </script>
+</Base>

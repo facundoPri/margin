@@ -1,0 +1,81 @@
+---
+const lines: { text: string; display?: string; copy?: string }[] = [
+  { text: 'dinner = 64 EUR', display: '€64.00' },
+  { text: 'tip = 10%', display: '10%' },
+  { text: 'dinner + tip', display: '€70.40' },
+  { text: '' },
+  { text: '20% of 1,250', display: '250' },
+  { text: '5 km in miles', display: '3.11 mi', copy: '3.106856 mi' },
+  { text: '30 C in F', display: '86 °F' },
+  { text: '' },
+  { text: 'house rent = 1200', display: '1,200', copy: '1200' },
+  { text: 'house rent * 12', display: '14,400', copy: '14400' },
+];
+---
+
+<section class="section" id="math" aria-labelledby="math-title">
+  <div class="wrap">
+    <div class="section__body">
+      <div class="section__grid">
+        <div class="section__head">
+          <h2 id="math-title">Calculations answered in the margin</h2>
+          <p class="margin-fact" aria-hidden="true">14,400</p>
+          <p>
+            Margin reads each line as you type. Percentages, units, currencies and named variables get a
+            result on the right. Lines that are not math show nothing, and a half-typed sum never shows an
+            error.
+          </p>
+          <p>Click a result to copy it at full precision. The ones on this page work too.</p>
+          <dl class="grammar">
+            <div>
+              <dt>Percentages</dt>
+              <dd><code>20% of 50</code>, <code>50 + 10%</code>, <code>10% off 50</code></dd>
+            </div>
+            <div>
+              <dt>Units</dt>
+              <dd>Length, area, volume, mass, temperature, time, data, speed and angle</dd>
+            </div>
+            <div>
+              <dt>Currencies</dt>
+              <dd>ISO codes and symbols, with ECB reference rates cached for offline use</dd>
+            </div>
+            <div>
+              <dt>Totals</dt>
+              <dd><code>sum</code>, <code>avg</code> and <code>count</code> over the lines above</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <figure data-ui class="window" aria-label="A Margin note with calculations">
+            <div class="window__bar" aria-hidden="true">
+              <span class="window__close"></span>
+              <span class="window__title">Scratch</span>
+            </div>
+            <div class="note">
+              {lines.map((line) =>
+                line.text === '' ? (
+                  <div class="note__gap" />
+                ) : (
+                  <p class="note__row">
+                    <span class="note__line">{line.text}</span>
+                    <button
+                      class="note__copy"
+                      type="button"
+                      data-copy={line.copy ?? line.display}
+                      data-status="math-status"
+                      aria-label={`Copy ${line.display}`}
+                    >
+                      {line.display}
+                    </button>
+                  </p>
+                ),
+              )}
+            </div>
+          </figure>
+          <p class="copy-status" id="math-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

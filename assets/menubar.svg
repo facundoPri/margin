@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+<!-- Menu bar template image source; rendered to MenuBarTemplate*.png by scripts/make-icon.sh. Edges sit on whole points so the 1x render stays sharp. -->
+<rect x="2" y="5" width="7" height="2" rx="1" fill="#000000"/>
+<rect x="2" y="11" width="5" height="2" rx="1" fill="#000000" opacity="0.6"/>
+<rect x="10" y="3" width="2" height="12" rx="1" fill="#000000"/>
+<rect x="13" y="11" width="3" height="2" rx="1" fill="#000000"/>
+</svg>

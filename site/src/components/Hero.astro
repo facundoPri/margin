@@ -1,0 +1,43 @@
+---
+import { config } from '../config';
+import DownloadIcon from './DownloadIcon.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero__copy">
+      <h1 id="hero-title" data-enter>A Mac scratchpad that does the math in the margin</h1>
+      <p class="hero__lead" data-enter="1">
+        Write notes in Markdown. Every line that is a calculation gets its answer on the right, and
+        <kbd>⌃⌘N</kbd> brings the window up over any app.
+      </p>
+      <div class="hero__actions" data-enter="2">
+        <a class="btn btn--primary" href={config.downloadUrl}><DownloadIcon />Download Margin</a>
+        <a class="btn btn--ghost" href="#install">Read the install steps</a>
+      </div>
+      <ul class="facts" data-enter="3" aria-label="Requirements">
+        <li>{config.sourceRepo ? `Free and open source (${config.license})` : 'Free'}</li>
+        <li>Apple Silicon</li>
+        <li>macOS 13 or later</li>
+      </ul>
+    </div>
+
+    <figure data-ui class="window window--hero" data-enter="2" aria-label="A Margin note with results in the margin">
+      <div class="window__bar" aria-hidden="true">
+        <span class="window__close"></span>
+        <span class="window__title">Lisbon, 4 nights</span>
+      </div>
+      <div class="note">
+        <p class="note__h">Lisbon, 4 nights</p>
+        <p class="task task--done"><span class="task__box" role="img" aria-label="Done"></span><span class="task__text">Book the flights</span></p>
+        <p class="task"><span class="task__box" role="img" aria-label="To do"></span><span class="task__text">Tram 28 tour</span></p>
+        <div class="note__gap"></div>
+        <p class="note__row"><span class="note__line"><span class="note__label">Flights:</span> 2 * 180 EUR</span><span class="note__res">€360.00</span></p>
+        <p class="note__row"><span class="note__line"><span class="note__label">Hotel:</span> 4 * 95 EUR</span><span class="note__res">€380.00</span></p>
+        <p class="note__row"><span class="note__line"><span class="note__label">Food:</span> 4 * 45 EUR</span><span class="note__res">€180.00</span></p>
+        <p class="note__row"><span class="note__line"><span class="note__label">Total:</span> sum</span><span class="note__res note__res--total">€920.00</span></p>
+        <p class="note__row"><span class="note__line type-line"><span class="note__label">Each of us:</span> total / 2</span><span class="note__res type-result">€460.00</span></p>
+      </div>
+    </figure>
+  </div>
+</section>

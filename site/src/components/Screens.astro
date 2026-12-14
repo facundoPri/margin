@@ -1,0 +1,106 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// The README's screenshots, margin-<version>-<shot>.png, are the only copy.
+// The section renders only the shots that are present.
+const files = import.meta.glob<{ default: ImageMetadata }>('../../../docs/screenshots/v0.4/*.png', { eager: true });
+const find = (shot: string) =>
+  Object.entries(files).find(([path]) => path.endsWith(`-${shot}.png`))?.[1].default;
+
+async function variants(src: ImageMetadata, widths: number[]) {
+  const usable = widths.filter((w) => w < src.width).concat(src.width);
+  const set = async (format: 'avif' | 'webp') =>
+    (await Promise.all(usable.map((width) => getImage({ src, width, format }))))
+      .map((img, i) => `${img.src} ${usable[i]}w`)
+      .join(', ');
+  const fallback = await getImage({ src, width: Math.min(src.width, 1200), format: 'webp' });
+  return { avif: await set('avif'), webp: await set('webp'), fallback: fallback.src, width: src.width, height: src.height };
+}
+
+const alts: Record<string, string> = {
+  palette: 'The ⌘K action palette floating over a note, with New Note, Browse Notes, Settings and Fit to Content',
+  browser: 'The ⌘P notes browser listing six notes',
+  theme: 'The Weekend in Porto note in the Catppuccin Mocha theme',
+  settings: 'Settings at Appearance: System, Light or Dark, a theme slot for light and for dark, and the built-in themes',
+  fit: 'A three-line note with Fit to Content on, the window sized to its text',
+};
+
+const heroDark = find('hero-dark');
+const heroLight = find('hero-light');
+const hero = heroLight ?? heroDark;
+// Displayed widths: the shots span grid columns 1-11 of the 12-column wrap
+// from 1024 px (wrap = 1200 px from 1280, 100vw - 96px below), the full wrap
+// below 1024; tiles are half of that minus the 16 px gap.
+const wide = '(min-width: 1280px) 1098px, (min-width: 1024px) calc((100vw - 96px) * 0.9167), (min-width: 640px) calc(100vw - 96px), calc(100vw - 48px)';
+const half = '(min-width: 1280px) 541px, (min-width: 1024px) calc((100vw - 96px) * 0.4583 - 9px), (min-width: 640px) calc(50vw - 56px), calc(100vw - 48px)';
+
+const heroSet = hero && {
+  light: await variants(hero, [640, 960, 1280]),
+  dark: heroDark && heroLight ? await variants(heroDark, [640, 960, 1280]) : null,
+};
+const tiles = await Promise.all(
+  Object.keys(alts)
+    .map((shot) => ({ shot, src: find(shot) }))
+    .filter((t): t is { shot: string; src: ImageMetadata } => Boolean(t.src))
+    .map(async (t) => ({ shot: t.shot, alt: alts[t.shot], set: await variants(t.src, [560, 840, 1100]) })),
+);
+---
+
+{
+  (heroSet || tiles.length > 0) && (
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="section__body">
+          <div class="section__head">
+            <h2 id="screens-title">Screenshots of Margin 0.4</h2>
+          <p class="margin-fact" aria-hidden="true">v0.4</p>
+            <p>Margin 0.4 on macOS 26, with the Margin and Daylight themes and Catppuccin Mocha.</p>
+          </div>
+          <div class="shots">
+            {heroSet && (
+              <picture class="shot">
+                {heroSet.dark && (
+                  <source media="(prefers-color-scheme: dark)" type="image/avif" srcset={heroSet.dark.avif} sizes={wide} />
+                )}
+                {heroSet.dark && (
+                  <source media="(prefers-color-scheme: dark)" type="image/webp" srcset={heroSet.dark.webp} sizes={wide} />
+                )}
+                <source type="image/avif" srcset={heroSet.light.avif} sizes={wide} />
+                <source type="image/webp" srcset={heroSet.light.webp} sizes={wide} />
+                <img
+                  src={heroSet.light.fallback}
+                  width={heroSet.light.width}
+                  height={heroSet.light.height}
+                  alt="The Weekend in Porto note: three tasks, a budget in euros with a dollar conversion, and quick math, each result right-aligned in the margin"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            )}
+            {tiles.length > 0 && (
+              <div class="shots__grid">
+                {tiles.map((t) => (
+                  <picture class={`shot shot--${t.shot}`}>
+                    <source type="image/avif" srcset={t.set.avif} sizes={half} />
+                    <source type="image/webp" srcset={t.set.webp} sizes={half} />
+                    <img src={t.set.fallback} width={t.set.width} height={t.set.height} alt={t.alt} loading="lazy" decoding="async" />
+                  </picture>
+                ))}
+                {tiles.some((t) => t.shot === 'fit') && (
+                  <div class="shots__aside">
+                    <h3>Fit to Content</h3>
+                    <p>
+                      Press <kbd>⇧⌘/</kbd> and the window fits the note, then follows it as you type. Resize the height by
+                      hand to turn it off.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,45 @@
+<section class="section" id="summon" aria-labelledby="summon-title">
+  <div class="wrap">
+    <div class="section__body">
+      <div class="section__grid">
+        <div class="section__head">
+          <h2 id="summon-title">One shortcut, over every app</h2>
+          <p class="margin-fact" aria-hidden="true">⌃⌘N</p>
+          <p>
+            Press <kbd>⌃⌘N</kbd> and your note floats above whatever you are working in, full-screen apps
+            included. <kbd>Esc</kbd> or <kbd>⌘W</kbd> hides it again.
+          </p>
+          <p>
+            Margin has no Dock icon and asks for no permissions. Change the shortcut in Settings; it applies
+            without a restart.
+          </p>
+          <button class="shortcut" type="button" aria-pressed="true" aria-controls="summon-panel" data-summon>
+            <span class="shortcut__keys" aria-hidden="true"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>N</kbd></span>
+            <span>Try the shortcut<span class="visually-hidden"> Control Command N: show or hide the note</span></span>
+          </button>
+        </div>
+
+        <div class="desk" data-open="true" data-desk>
+          <div class="desk__app" aria-hidden="true">
+            <div class="desk__app-bar"><i></i><i></i><i></i></div>
+            <div class="desk__cells">
+              {Array.from({ length: 72 }, () => <i />)}
+            </div>
+          </div>
+          <figure data-ui class="window desk__panel" id="summon-panel" aria-label="The Margin window over another app">
+            <div class="window__bar" aria-hidden="true">
+              <span class="window__close"></span>
+              <span class="window__title">Today</span>
+            </div>
+            <div class="note">
+              <p class="note__h">Today</p>
+              <p class="note__row"><span class="note__line">Call Ana about the quote</span></p>
+              <p class="note__row"><span class="note__line"><span class="note__label">Quote:</span> 20% of 1,250</span><span class="note__res">250</span></p>
+              <p class="note__row"><span class="note__line"><span class="note__label">Hours:</span> 1.5 hours in minutes</span><span class="note__res">90 min</span></p>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

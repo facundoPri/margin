@@ -1,0 +1,38 @@
+<section class="section" id="tasks" aria-labelledby="tasks-title">
+  <div class="wrap">
+    <div class="section__body">
+      <div class="section__grid">
+        <div class="section__head">
+          <h2 id="tasks-title">Tasks and notes in plain Markdown</h2>
+          <p class="margin-fact" aria-hidden="true">⌘↩</p>
+          <p>
+            Type <code>- [ ]</code> for a task, then click it or press <kbd>⌘↩</kbd> to check it off. Drag a task by
+            its handle to reorder or nest it; its subtasks move with it.
+          </p>
+          <p>
+            Every note is a <code>.md</code> file in <code>~/Library/Application Support/Margin/notes/</code> or a folder you choose, saved as you type. <kbd>⌘P</kbd> searches
+            titles and content, and a two-finger swipe flips between notes.
+          </p>
+        </div>
+
+        <figure data-ui class="window" aria-label="A Margin note with nested tasks and a subtotal">
+          <div class="window__bar" aria-hidden="true">
+            <span class="window__close"></span>
+            <span class="window__title">Launch week</span>
+          </div>
+          <div class="note">
+            <p class="note__h">Launch week</p>
+            <p class="task task--done"><span class="task__box" role="img" aria-label="Done"></span><span class="task__text">Record the demo</span></p>
+            <p class="task task--grab"><span class="task__grip" aria-hidden="true"></span><span class="task__box" role="img" aria-label="To do"></span><span class="task__text">Release notes</span></p>
+            <p class="task task--sub"><span class="task__box" role="img" aria-label="To do"></span><span class="task__text">Screenshots</span></p>
+            <p class="task task--sub task--done"><span class="task__box" role="img" aria-label="Done"></span><span class="task__text">Changelog</span></p>
+            <div class="note__gap"></div>
+            <p class="note__row"><span class="note__line"><span class="note__label">Stickers:</span> 200 * 0.35 USD</span><span class="note__res">$70.00</span></p>
+            <p class="note__row"><span class="note__line"><span class="note__label">Domain:</span> 12 USD</span><span class="note__res">$12.00</span></p>
+            <p class="note__row"><span class="note__line"><span class="note__label">Subtotal:</span> sum</span><span class="note__res note__res--total">$82.00</span></p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
