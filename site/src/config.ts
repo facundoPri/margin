@@ -11,7 +11,7 @@ export const config = {
    * Setting it (e.g. 'https://github.com/facundoPri/margin') shows the
    * "Source on GitHub" links and the open-source wording with `license`.
    */
-  sourceRepo: null as string | null,
+  sourceRepo: 'https://github.com/facundoPri/margin' as string | null,
   /** Shown next to the source link once `sourceRepo` is set. */
   license: 'MIT',
   /**
