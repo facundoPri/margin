@@ -52,6 +52,9 @@ jobs:
       - name: Sign the zip and the feed
         env:
           SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          # Reads the public feed through the API with the workflow token;
+          # anonymous API calls from shared runners hit the rate limit.
+          GH_TOKEN: ${{ github.token }}
           RELEASE_DIR: ${{ runner.temp }}/release
         run: scripts/release/sign.sh "$GITHUB_REF_NAME" "$RELEASE_DIR"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
