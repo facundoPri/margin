@@ -158,7 +158,7 @@ Margin is written in Rust with [GPUI](https://www.gpui.rs). The workspace has fo
 [AGENTS.md](AGENTS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) describe the architecture. [docs/releasing.md](docs/releasing.md) describes how releases are built, signed and published. The website lives in [site/](site/).
 
 ## Status
-Margin 0.4 is the current version. Releases are built for Apple Silicon only and are not notarized. The notes for every release are in [docs/releases/](docs/releases/).
+Margin 0.4 is the current version. Releases are built for Apple Silicon only and are not notarized. The notes for every release are in [docs/releases/](docs/releases/). Bug reports and ideas are welcome in [issues](https://github.com/facundoPri/margin/issues).
 
 ## License
 Margin is released under the [MIT License](LICENSE).
