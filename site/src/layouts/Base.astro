@@ -21,8 +21,8 @@ const canonical = new URL('/', config.siteUrl);
     {(missing || process.env.MARGIN_PREVIEW === '1') && <meta name="robots" content="noindex" />}
     {!missing && <link rel="canonical" href={canonical} />}
     <link rel="preload" href="/fonts/host.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/margin-small.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Margin" />

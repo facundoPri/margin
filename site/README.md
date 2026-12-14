@@ -14,12 +14,14 @@ npm --prefix site run preview   # serves site/dist
 
 - `src/config.ts` holds the production origin, stable release and source URLs.
 - `src/components/Hero.astro` has an illustrative note with fixed conversions, working tasks,
-  a theme toggle and click-to-copy answers. The website has no calculator or persistent storage.
+  a theme toggle and click-to-copy answers. Two conversions play once and can be replayed.
+  Reduced motion and script-free browsing show all results immediately. The website has no calculator or persistent storage.
 - `src/components/Screens.astro` loads public 0.4 captures directly from `docs/screenshots/v0.4/`.
+  The four sections use ordinary links. JavaScript tracks the current section while scrolling.
   Astro generates responsive WebP images. Open a screenshot for the full-resolution PNG.
 - The three original ridge illustrations in `public/` are composed for phone, tablet and desktop.
   Host Grotesk and JetBrains Mono are local WOFF2 subsets with their licenses in `public/fonts/`.
-  The entrance and line transition use the local motion and moments modules from
+  The hero entrance and button interactions use the local motion module from
   [Taste](https://github.com/Leonxlnx/taste-skill) 2.5.1, licensed in `public/assets/LICENSE-taste.txt`.
 - `public/_headers` sets the content security policy. Keep scripts, fonts and styles on this origin.
 
@@ -38,10 +40,14 @@ still writes to `dist/` and keeps its own indexing policy.
 
 ## Icons and the social image
 
-All icon files come from three drawn sources:
+The landing uses a web-only take on the Rule icon in `public/margin.svg` and a pixel-aligned
+favicon in `public/margin-small.svg`. The app bundle, touch icon and social image keep the
+existing artwork. The script below does not generate the two web variants.
+
+The app and generated assets use three sources.
 
 - `assets/icon.svg`: the app icon.
-- `assets/icon-small.svg`: its 16 and 32 px simplification, also used as the favicon.
+- `assets/icon-small.svg`: its 16 and 32 px simplification.
 - `assets/menubar.svg`: the menu bar template glyph.
 
 After changing any of them, run from the repository root:
@@ -63,8 +69,7 @@ site/public/og.png                    1280x640 social image, scripts/og.html
 ```
 
 It needs the Xcode command line tools (swiftc, iconutil) and Google Chrome; set `CHROME` to another
-Chrome or Chromium binary if needed. Commit the generated files. The page refers to the icon only
-through these generated files.
+Chrome or Chromium binary if needed. Commit the generated files.
 
 ## Production deployment
 

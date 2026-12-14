@@ -8,22 +8,22 @@ import settings from '../../../docs/screenshots/v0.4/margin-0.4.0-settings.png';
 const screens = [
   {
     name: 'Writing', image: note, alt: 'A Daylight note with a checklist and a trip budget in euros and dollars',
-    title: 'Do the math as you write.',
+    title: 'A trip budget in a note.',
     text: 'Markdown takes shape as you type. Add tasks, calculate percentages or convert currencies. Click any result to copy it.',
   },
   {
     name: 'Search', image: browser, alt: 'The notes browser with a search field and six notes',
-    title: 'Find a line you remember.',
+    title: 'Search inside every note.',
     text: 'Press ⌘P to search titles and text. Pin a note you open often, or swipe with two fingers to move between notes.',
   },
   {
     name: 'Shortcuts', image: actions, alt: 'The command panel listing actions and their keyboard shortcuts',
-    title: 'Let the window fit the note.',
+    title: 'Fit the window to your note.',
     text: 'Open actions with ⌘K and choose Fit to Content. The window grows as you add lines and shrinks when you delete them.',
   },
   {
     name: 'Themes', image: settings, alt: 'Appearance settings with separate light and dark theme selectors',
-    title: 'Choose a theme for after dark.',
+    title: 'A second theme for after dark.',
     text: 'Pick from 15 built-in themes or edit your own. Set a light and a dark favorite and let Margin follow macOS.',
   },
 ];
@@ -32,12 +32,12 @@ const screens = [
   <div class="wrap">
     <div class="tour-header">
       <h2 id="tour-title">Inside Margin</h2>
-      <div class="choices" role="group" aria-label="Explore features" hidden>
-        {screens.map(({ name }, i) => <button aria-controls={`view-${i}`}>{name}</button>)}
-      </div>
+      <nav class="choices" aria-label="Explore features">
+        {screens.map(({ name }) => <a href={`#${name.toLowerCase()}`}>{name}</a>)}
+      </nav>
     </div>
-    {screens.map(({ image, alt, title, text }, i) => (
-      <div class="screen" id={`view-${i}`}>
+    {screens.map(({ name, image, alt, title, text }) => (
+      <section class="screen" id={name.toLowerCase()} aria-label={name} tabindex="-1">
         <div>
           <h3>{title}</h3>
           <p>{text}</p>
@@ -45,7 +45,7 @@ const screens = [
         <a href={image.src} aria-label={`View full screenshot. ${alt}`}>
           <Image src={image} alt={alt} format="webp" widths={[600, 960, 1440]} sizes="(max-width: 980px) 88vw, (min-width: 1440px) 714px, 51vw" />
         </a>
-      </div>
+      </section>
     ))}
   </div>
 </section>
