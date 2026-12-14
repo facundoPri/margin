@@ -1,32 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
+import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import Window from '../components/Window.astro';
 import MathSection from '../components/MathSection.astro';
-import Summon from '../components/Summon.astro';
-import Themes from '../components/Themes.astro';
-import Tasks from '../components/Tasks.astro';
-import Screens from '../components/Screens.astro';
+import Shortcuts from '../components/Shortcuts.astro';
+import Features from '../components/Features.astro';
 import Install from '../components/Install.astro';
-import Footer from '../components/Footer.astro';
+import Closing from '../components/Closing.astro';
 ---
 
 <Base
   title="Margin: a Mac scratchpad that does the math in the margin"
-  description="Free floating notes app for Mac. Write in Markdown and every calculation gets its answer in the margin. ⌃⌘N brings it up over any app. Apple Silicon, macOS 13 or later."
+  description="A free floating notes app for Mac. Write in Markdown and every calculation gets its answer on the right. ⌃⌘N shows it over any app. Apple silicon, macOS 13 or later."
 >
-  <Header />
-  <main id="main">
+  <Nav />
+  <main id="top">
     <Hero />
+    <Window />
     <MathSection />
-    <Summon />
-    <Themes />
-    <Tasks />
-    <Screens />
+    <Shortcuts />
+    <Features />
     <Install />
   </main>
-  <Footer />
+  <Closing />
   <script>
-    import '../scripts/page.ts';
+    import '../scripts/copy.ts';
   </script>
 </Base>

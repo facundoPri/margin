@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Note from './Note.astro';
+import { move } from '../data/notes';
+import settings from '../../../docs/screenshots/v0.4/margin-0.4.0-settings.png';
+
+// The budget of the Porto note as the file on disk holds it.
+const source = ['# Weekend in Porto', '\u00a0', '## Budget', 'Flights: 2 * 180 EUR', 'Hotel: 3 * 95 EUR', 'food = 40 EUR * 3', 'Total: sum', 'in USD: prev in USD'];
+---
+
+<section class="section g2" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="group">
+      <div class="section-head">
+        <h2 id="features-h">Still an ordinary note. <span class="muted">Tasks, themes and plain files.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Checks off tasks in a note</h3>
+          <p>Click a task's box, or press ⌘↩ on its line. Drag an item by its handle to reorder it or nest it under another.</p>
+          <div class="panel feature" role="img" aria-label="A Moving day note with six tasks: two are checked off, and two are nested under Pack the kitchen">
+            <Note title="Moving day" theme="margin" lines={move} />
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Switches between 15 themes</h3>
+          <p>Catppuccin, Tokyo Night, Nord and Dracula are built in. Appearance follows macOS, or stays light or dark.</p>
+          <div class="panel">
+            <Image
+              class="frame__img feature__shot feature__shot--settings"
+              src={settings}
+              alt="Margin's Settings panel: Appearance set to System, and the grid of 15 built-in themes with Daylight selected"
+              widths={[480, 736, 1280]}
+              sizes="(min-width: 1024px) 620px, 90vw"
+              format="webp"
+              quality={78}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card card--row card--open span-6">
+        <h3>Saves notes as plain .md files</h3>
+        <p>Each note is a Markdown file in a folder you choose. Paste or drop an image and it is saved next to the note.</p>
+        <div class="panel feature" role="img" aria-label="The file 20261212-184502.md open as text: the Porto note in plain Markdown, a heading and its budget lines as they were typed">
+          <div class="file">
+            <div class="file__name">20261212-184502.md</div>
+            <div class="file__text">{source.map((line) => <span>{line}</span>)}</div>
+          </div>
+        </div>
+      </article>
+      <article class="card card--row card--open span-6">
+        <h3>Updates Margin only when you ask</h3>
+        <p>Choose Check for Updates in the menu bar. Margin never looks on its own, and installs only signed updates.</p>
+        <div class="panel feature" role="img" aria-label="Margin's menu bar menu: Show/Hide Margin, New Note, Settings, Check for Updates, which is selected, and Quit Margin">
+          <div class="menubar">
+            <div class="menubar__bar">
+              <svg viewBox="0 0 18 18"
+                ><rect x="2" y="5" width="7" height="2" rx="1"></rect><rect class="is-dim" x="2" y="11" width="5" height="2" rx="1"
+                ></rect><rect x="10" y="3" width="2" height="12" rx="1"></rect><rect x="13" y="11" width="3" height="2" rx="1"></rect></svg
+              >
+            </div>
+            <div class="menubar__menu">
+              <span>Show/Hide Margin<kbd>⌃⌘N</kbd></span>
+              <span>New Note<kbd>⌘N</kbd></span>
+              <span>Settings…<kbd>⌘,</kbd></span>
+              <span class="is-on">Check for Updates…</span>
+              <span class="menubar__last">Quit Margin<kbd>⌘Q</kbd></span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

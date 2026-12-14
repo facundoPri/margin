@@ -1,12 +1,15 @@
 # Cloudflare static asset headers. Every script and stylesheet is an external
-# file under /_astro/ (astro.config.mjs: inlineStylesheets 'never'), so the CSP
-# needs no 'unsafe-inline'.
+# file (under /_astro/, /assets/ or /enter.js), so the CSP needs no
+# 'unsafe-inline'. The two fonts are served from /fonts/.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
 
 /_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
   Cache-Control: public, max-age=31536000, immutable

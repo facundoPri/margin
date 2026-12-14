@@ -1,33 +1,31 @@
 ---
-import '../styles/global.css';
+import siteCss from '../styles/site.css?url';
 import { config } from '../config';
 
 interface Props {
   title: string;
   description: string;
-  /** Path of this page, for the canonical link once `config.siteUrl` is set. */
+  /** Path of this page, for the canonical link. */
   path?: string;
   noindex?: boolean;
 }
 
 const { title, description, path = '/', noindex = false } = Astro.props;
-const absolute = (p: string) => (config.siteUrl ? new URL(p, config.siteUrl).href : p);
+const absolute = (p: string) => new URL(p, config.siteUrl).href;
 ---
 
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="tonal" data-motion>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141617" />
-    {noindex && <meta name="robots" content="noindex" />}
-    {config.siteUrl && <link rel="canonical" href={absolute(path)} />}
+    <meta name="page-type" content="software" />
+    <meta name="theme-color" content="#f7f9f8" />
+    {(noindex || config.noindex) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absolute(path)} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -41,11 +39,27 @@ const absolute = (p: string) => (config.siteUrl ? new URL(p, config.siteUrl).hre
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
     <meta property="og:image:alt" content="Margin: a scratchpad for Mac that does the math in the margin." />
-    {config.siteUrl && <meta property="og:url" content={absolute(path)} />}
+    <meta property="og:url" content={absolute(path)} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/chivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The design kit, served unchanged from public/assets (see site/README.md). The order matters:
+         site.css comes last, because layout.css resets a token the :root block sets. -->
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/moments/pinned-chapters/moment.css" />
+    <link rel="stylesheet" href={siteCss} />
+    <script is:inline src="/enter.js"></script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/layout/layout.js"></script>
   </body>
 </html>

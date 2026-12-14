@@ -1,0 +1,64 @@
+---
+import { config } from '../config';
+
+interface Props {
+  /** Prefix for the section links: '' on the home page, '/' elsewhere. */
+  base?: string;
+}
+
+const { base = '' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Download Margin for your Mac</h2>
+        <p class="t-small muted">Free. Version {config.version} for Apple silicon, macOS 13 or later.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href={config.downloadUrl}
+        >Download Margin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
+          ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg
+        ></a
+      >
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href={`${base}#top`}><img src="/favicon.svg" width="24" height="24" alt="" />Margin</a>
+          <p class="footer__lede">A floating notes scratchpad for Mac that does the math in the margin.</p>
+        </div>
+        <div class="span-2 start-7 footer__col footer__col--page">
+          <h3>Product</h3>
+          <ul>
+            <li><a href={`${base}#window`}>Window</a></li>
+            <li><a href={`${base}#math`}>Math</a></li>
+            <li><a href={`${base}#shortcuts`}>Shortcuts</a></li>
+            <li><a href={`${base}#features`}>Features</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Install</h3>
+          <ul>
+            <li><a href={`${base}#install`}>First launch</a></li>
+            <li><a href={`${config.releasesRepo}/releases`}>All releases</a></li>
+            <li><a href={`${config.sourceRepo}/tree/main/docs/releases`}>Release notes</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Source</h3>
+          <ul>
+            <li><a href={config.sourceRepo}>Code on GitHub</a></li>
+            <li><a href={`${config.sourceRepo}/issues`}>Issues</a></li>
+            <li><a href={`${config.sourceRepo}/blob/main/LICENSE`}>{config.license} license</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {year} Margin</span>
+        <span>This site has no analytics, trackers or cookies.</span>
+      </div>
+    </div>
+  </div>
+</footer>

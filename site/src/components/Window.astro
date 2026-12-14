@@ -1,0 +1,45 @@
+---
+import Note from './Note.astro';
+import { porto, browser } from '../data/notes';
+---
+
+<section class="section" id="window" aria-labelledby="window-h">
+  <div class="wrap">
+    <div class="grid grid--top">
+      <h2 class="span-5" id="window-h">Notes and sums in one window</h2>
+      <div class="span-6 start-7 window__intro">
+        <p>
+          Write a heading, a task list and a budget in the same note. Markdown styles itself as you type, and each
+          calculation shows its result on the right.
+        </p>
+        <a class="link" href="#math">See what Margin calculates</a>
+      </div>
+    </div>
+    <div
+      class="ui app fill"
+      role="img"
+      aria-label="The Margin window. On the left, the notes browser lists six notes, Weekend in Porto first. On the right, that note is open: three tasks, one of them done, a budget whose lines total €765.00, with $827.73 under it, and three quick conversions."
+    >
+      <div class="app__pane app__pane--list">
+        <div class="browser">
+          <div class="browser__search">
+            <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+            <span>Search for notes…</span>
+          </div>
+          <div class="browser__head">Notes</div>
+          {
+            browser.map((row) => (
+              <div class:list={['browser__row', { 'is-on': row.current }]}>
+                <span class="browser__title">{row.title}</span>
+                <span class="browser__meta">{row.meta}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="app__pane app__pane--open">
+        <Note title="Weekend in Porto" theme="margin" lines={porto} tools />
+      </div>
+    </div>
+  </div>
+</section>

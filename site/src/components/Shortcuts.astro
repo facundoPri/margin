@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import light from '../../../docs/screenshots/v0.4/margin-0.4.0-hero-light.png';
+import palette from '../../../docs/screenshots/v0.4/margin-0.4.0-palette.png';
+import browser from '../../../docs/screenshots/v0.4/margin-0.4.0-browser.png';
+import fit from '../../../docs/screenshots/v0.4/margin-0.4.0-fit.png';
+
+// The app's own captures (docs/screenshots/v0.4), one per step. `crop` names the part of the
+// capture a narrow screen shows enlarged (site.css, .crop--<name>).
+const steps = [
+  {
+    title: '⌃⌘N shows and hides Margin',
+    text: 'The window floats over whatever you are doing, full-screen apps included, and Esc hides it again. Record another shortcut in Settings.',
+    image: light,
+    crop: 'light',
+    alt: 'The Margin window in the Daylight theme, floating over the desktop with a trip note open',
+  },
+  {
+    title: '⌘K runs any action on a note',
+    text: 'New note, duplicate, pin, format, Fit to Content. The panel opens beside the note, so it fits even when the note is small.',
+    image: palette,
+    crop: 'palette',
+    alt: 'The ⌘K action panel over a note: New Note, Duplicate Note, Pin Note, Browse Notes, Settings, Format, Hide Formatting Bar and Enable Fit to Content, each with its shortcut',
+  },
+  {
+    title: '⌘P finds any note',
+    text: 'Search titles and content, then press ↩ to open one. A two-finger swipe on the trackpad moves to the previous or next note.',
+    image: browser,
+    crop: 'browser',
+    alt: 'The ⌘P notes browser over a note, listing Weekend in Porto, Tea order, Groceries, Reading list, Kitchen shelf and Ideas',
+  },
+  {
+    title: '⇧⌘/ fits Margin to the note',
+    text: 'With Fit to Content on, the window is as tall as what you wrote and follows your edits. Resize it by hand and it stops.',
+    image: fit,
+    crop: 'fit',
+    alt: 'A three-line Tea order note in a window exactly as tall as its text, the three results on the right ending in a total of €25.00',
+  },
+];
+---
+
+<section class="section" id="shortcuts" data-moment="pinned-chapters" aria-labelledby="shortcuts-h">
+  <div class="wrap mo-pc__grid">
+    <h2 id="shortcuts-h">Four shortcuts run Margin</h2>
+    <div class="mo-pc__text">
+      <ol class="mo-pc__steps">
+        {
+          steps.map((step) => (
+            <li class="mo-pc__step">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <figure class={`mo-pc__visual mo-pc__visual--lit crop--${step.crop}`}>
+                <Image
+                  src={step.image}
+                  alt={step.alt}
+                  widths={[480, 752, 1280]}
+                  sizes="600px"
+                  format="webp"
+                  quality={78}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="mo-pc__visuals frame"></div>
+  </div>
+</section>

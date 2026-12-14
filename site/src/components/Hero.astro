@@ -1,43 +1,86 @@
 ---
+import Note from './Note.astro';
 import { config } from '../config';
-import DownloadIcon from './DownloadIcon.astro';
+import { portoShort, dinner, call } from '../data/notes';
+
+// The first six of the 15 built-in themes, as Settings lists them (their colours: site.css, .sw--<name>).
+const themes = ['Margin', 'Daylight', 'Graphite', 'Midnight', 'Paper', 'Clear'];
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
   <div class="wrap">
-    <div class="hero__copy">
-      <h1 id="hero-title" data-enter>A Mac scratchpad that does the math in the margin</h1>
-      <p class="hero__lead" data-enter="1">
-        Write notes in Markdown. Every line that is a calculation gets its answer on the right, and
-        <kbd>⌃⌘N</kbd> brings the window up over any app.
-      </p>
-      <div class="hero__actions" data-enter="2">
-        <a class="btn btn--primary" href={config.downloadUrl}><DownloadIcon />Download Margin</a>
-        <a class="btn btn--ghost" href="#install">Read the install steps</a>
+    <div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">A Mac scratchpad with answers</h1>
+        <p class="hero__lead">
+          Press ⌃⌘N over any app and write a note. When a line is a calculation, Margin sets the answer in the
+          margin. Free for macOS 13 or later.
+        </p>
       </div>
-      <ul class="facts" data-enter="3" aria-label="Requirements">
-        <li>{config.sourceRepo ? `Free and open source (${config.license})` : 'Free'}</li>
-        <li>Apple Silicon</li>
-        <li>macOS 13 or later</li>
-      </ul>
+      <!-- each set is one picture with its own description; the kit's pause button sits beside them, outside any role="img" -->
+      <div class="ly-collage span-6 start-4">
+        <div
+          class="ly-collage__set is-on"
+          role="img"
+          aria-label="A Margin note, Weekend in Porto: three tasks, a budget in euros totalling €765.00 on the right, and three quick conversions. Beside it, the menu bar menu and the shortcut ⌃⌘N in Settings."
+        >
+          <div class="ly-piece pc-note pc-a1"><Note title="Weekend in Porto" theme="margin" lines={portoShort} /></div>
+          <div class="ly-piece pc-menu pc-a2">
+            <span class="pc-menu__row">Show/Hide Margin<kbd>⌃⌘N</kbd></span>
+            <span class="pc-menu__row">New Note<kbd>⌘N</kbd></span>
+            <span class="pc-menu__row">Settings…<kbd>⌘,</kbd></span>
+            <span class="pc-menu__row">Check for Updates…</span>
+          </div>
+          <div class="ly-piece pc-keys pc-a3">
+            <span class="pc-keys__what">Shortcut</span>
+            <span class="pc-keys__row"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>N</kbd><span class="pc-keys__btn">Record</span></span>
+          </div>
+        </div>
+        <div
+          class="ly-collage__set"
+          role="img"
+          aria-label="A Margin note in the Daylight theme, Dinner for six: a shopping list in dollars totalling $65.50, or $10.92 each. Beside it, six of the built-in themes and the note's .md file."
+          aria-hidden="true"
+        >
+          <div class="ly-piece pc-note pc-b1"><Note title="Dinner for six" theme="daylight" lines={dinner} /></div>
+          <div class="ly-piece pc-themes pc-b2">
+            {
+              themes.map((name) => (
+                <span class:list={['pc-themes__item', { 'is-on': name === 'Daylight' }]}>
+                  <span class={`sw sw--${name.toLowerCase()}`}>
+                    <i />
+                    <i />
+                  </span>
+                  {name}
+                </span>
+              ))
+            }
+          </div>
+          <div class="ly-piece pc-file pc-b3">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5h5.5L12 5v8.5H4zM9.5 2.5V5H12"></path></svg>
+            <span>20261212-184502.md</span>
+          </div>
+        </div>
+        <div
+          class="ly-collage__set"
+          role="img"
+          aria-label="A Margin note in the Nord theme, Call with Oslo: unit conversions and a budget of 1,500,000 split by month. Beside it, the ⌘K action panel and the note's .md file."
+          aria-hidden="true"
+        >
+          <div class="ly-piece pc-note pc-c1"><Note title="Call with Oslo" theme="nord" lines={call} /></div>
+          <div class="ly-piece pc-menu pc-menu--dark pc-c2">
+            <span class="pc-menu__row is-on">New Note<kbd>⌘N</kbd></span>
+            <span class="pc-menu__row">Duplicate Note<kbd>⌘D</kbd></span>
+            <span class="pc-menu__row">Browse Notes<kbd>⌘P</kbd></span>
+            <span class="pc-menu__row">Enable Fit to Content<kbd>⇧⌘/</kbd></span>
+          </div>
+          <div class="ly-piece pc-file pc-c3">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5h5.5L12 5v8.5H4zM9.5 2.5V5H12"></path></svg>
+            <span>20261214-101502.md</span>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href={config.downloadUrl}>Download Margin</a></div>
     </div>
-
-    <figure data-ui class="window window--hero" data-enter="2" aria-label="A Margin note with results in the margin">
-      <div class="window__bar" aria-hidden="true">
-        <span class="window__close"></span>
-        <span class="window__title">Lisbon, 4 nights</span>
-      </div>
-      <div class="note">
-        <p class="note__h">Lisbon, 4 nights</p>
-        <p class="task task--done"><span class="task__box" role="img" aria-label="Done"></span><span class="task__text">Book the flights</span></p>
-        <p class="task"><span class="task__box" role="img" aria-label="To do"></span><span class="task__text">Tram 28 tour</span></p>
-        <div class="note__gap"></div>
-        <p class="note__row"><span class="note__line"><span class="note__label">Flights:</span> 2 * 180 EUR</span><span class="note__res">€360.00</span></p>
-        <p class="note__row"><span class="note__line"><span class="note__label">Hotel:</span> 4 * 95 EUR</span><span class="note__res">€380.00</span></p>
-        <p class="note__row"><span class="note__line"><span class="note__label">Food:</span> 4 * 45 EUR</span><span class="note__res">€180.00</span></p>
-        <p class="note__row"><span class="note__line"><span class="note__label">Total:</span> sum</span><span class="note__res note__res--total">€920.00</span></p>
-        <p class="note__row"><span class="note__line type-line"><span class="note__label">Each of us:</span> total / 2</span><span class="note__res type-result">€460.00</span></p>
-      </div>
-    </figure>
   </div>
 </section>

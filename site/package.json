@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:fable": "MARGIN_SITE_NOINDEX=1 astro build --outDir .astro/fable && printf '\\n# The preview is never indexed.\\n/*\\n  X-Robots-Tag: noindex\\n' >> .astro/fable/_headers",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy"
   },

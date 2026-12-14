@@ -1,0 +1,308 @@
+/*
+  The page's own CSS, linked after the design kit in Base.astro. Two parts:
+  1. the tokens: the palette and the type pairing, and the two self-hosted faces;
+  2. what sits inside a visual (the drawn Margin windows, the collage's pieces, the sums table).
+  Layout, spacing, buttons, the nav and the footer come from the kit in public/assets.
+  The Content Security Policy allows no inline styles, so every size and position is a class here.
+*/
+
+@font-face {
+  font-family: 'Chivo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/chivo-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/chivo-mono-latin.woff2') format('woff2');
+}
+
+:root {
+  --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #2f737d;
+  --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+  --font-display: "Chivo", system-ui, sans-serif;
+  --font-text: "Chivo", system-ui, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.96;
+  /* the ground behind the drawn windows and the captures: the page's own paper, a step deeper */
+  --ground-bg: #d5e0de; --ground-surface: #ebf0ee; --ground-ink: #06525c; --ground-muted: #2f737d; --ground-accent: #06525c;
+}
+
+::selection { background: var(--p-ink); color: var(--p-bg); }
+kbd { font-family: inherit; }
+
+/* ---- a Margin note, drawn ------------------------------------------------------------------
+   Sizes are in container units of the note's own width, so a small window shows the same note
+   smaller (never under 13px). The three themes are the app's: Margin, Daylight and Nord. */
+.note {
+  --n-bg: #1f2022; --n-text: #f3f3f5; --n-dim: #a2a3ab; --n-accent: #5fd4ae; --n-result: #7fd1b9;
+  container-type: inline-size;
+  display: flex; flex-direction: column; width: 100%; height: 100%; position: relative;
+  background: var(--n-bg); color: var(--n-text); font-family: var(--font-text); text-align: left;
+}
+.note--daylight { --n-bg: #f6f7f9; --n-text: #1c1e22; --n-dim: #636871; --n-accent: #118866; --n-result: #1a7060; }
+.note--nord { --n-bg: #2e3440; --n-text: #eceff4; --n-dim: #b8c0cf; --n-accent: #88c0d0; --n-result: #a3be8c; }
+.note__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: clamp(34px, 8.5cqw, 52px); padding-inline: clamp(14px, 4cqw, 28px); color: var(--n-dim); font-size: clamp(13px, 2.5cqw, 15px); }
+.note__title { grid-column: 2; }
+.note__close { width: .85em; height: .85em; border-radius: 50%; background: var(--n-dim); opacity: .5; }
+.note__tools { grid-column: 3; display: flex; justify-content: flex-end; gap: 1.1em; color: var(--n-text); }
+.note__tools svg, .browser__search svg, .pc-file svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.note__body { display: grid; gap: clamp(3px, .8cqw, 6px); align-content: start; padding: clamp(6px, 1.6cqw, 12px) clamp(16px, 5.2cqw, 40px) clamp(18px, 5.2cqw, 40px); font-size: clamp(13px, 2.9cqw, 18px); line-height: 1.42; }
+.note__h1 { font-size: 1.42em; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; padding-bottom: .35em; }
+.note__mark { color: var(--n-dim); }
+.note__h2 { font-size: 1.16em; font-weight: 600; letter-spacing: -0.01em; padding-top: .75em; padding-bottom: .2em; }
+.note__task { display: flex; align-items: center; gap: .6em; padding-block: .16em; }
+.note__task.is-nested { padding-left: 1.7em; }
+.note__task.is-done { color: var(--n-dim); }
+.note__box { position: relative; flex: none; width: 1em; height: 1em; border: 1.5px solid var(--n-accent); border-radius: .28em; }
+.note__task.is-done > .note__box { background: var(--n-accent); }
+.note__task.is-done > .note__box::after { content: ""; position: absolute; left: 30%; top: 8%; width: 28%; height: 56%; border: solid var(--n-bg); border-width: 0 .13em .13em 0; transform: rotate(45deg); }
+.note__line { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+.note__label { color: var(--n-dim); }
+.note__result { color: var(--n-result); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---- the hero's collage: three sets, each a note and two small pieces of the app ----------- */
+.ly-collage { container-type: inline-size; }
+.ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(6 82 92 / .12), 0 22px 48px -22px rgb(6 82 92 / .45); font-size: max(13px, 2.2cqw); line-height: 1.3; }
+.ly-collage .pc-note { border-radius: clamp(12px, 3cqw, 20px); }
+.pc-a1 { left: 4%; top: 2%; width: 86%; }
+.pc-a2 { left: 46%; bottom: 4%; width: 50%; }
+.pc-a3 { left: 4%; bottom: 9%; width: 38%; }
+.pc-b1 { left: 10%; top: 4%; width: 86%; }
+.pc-b2 { left: 4%; bottom: 13%; width: 56%; }
+.pc-b3 { left: 50%; bottom: 4%; width: 46%; }
+.pc-c1 { left: 4%; top: 4%; width: 86%; }
+.pc-c2 { left: 38%; bottom: 4%; width: 58%; }
+.pc-c3 { left: 4%; top: 52%; width: 44%; }
+
+/* the menu bar menu (light) and the ⌘K panel (dark) */
+.ly-collage .pc-menu { display: grid; gap: .2em; padding: 1.1cqw; background: #fbfcfc; color: #1c1e22; }
+/* the piece that ends on the collage's corner keeps that corner clear for the kit's pause button */
+.ly-collage :is(.pc-a2, .pc-c2) { padding-bottom: calc(1.1cqw + 32px); }
+.pc-menu__row { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: .42em .9em; border-radius: 1.4cqw; }
+.pc-menu__row kbd { color: #636871; }
+.ly-collage .pc-menu--dark { background: #2b2c30; color: #f3f3f5; }
+.pc-menu--dark .pc-menu__row kbd { color: #a2a3ab; }
+.pc-menu--dark .pc-menu__row.is-on { background: rgb(95 212 174 / .16); }
+/* the Shortcut row of Settings */
+.ly-collage .pc-keys { display: grid; gap: .7em; padding: 3cqw 3.4cqw; background: #fbfcfc; color: #1c1e22; }
+.pc-keys__what { color: #636871; }
+.pc-keys__row { display: flex; align-items: center; gap: .45em; }
+.pc-keys__row kbd { display: grid; place-items: center; min-width: 2.1em; height: 2.1em; padding-inline: .5em; border: 1px solid rgb(28 30 34 / .18); border-radius: .5em; background: #fff; font-size: 1.15em; }
+.pc-keys__btn { margin-left: auto; padding: .45em .9em; border-radius: .6em; background: rgb(28 30 34 / .07); }
+/* six of the 15 themes, as Settings lists them: the window colour and two dots, the accent and the results */
+.ly-collage .pc-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2cqw 1.6cqw; padding: 2.6cqw; background: #fbfcfc; color: #636871; }
+.pc-themes__item { display: grid; gap: .45em; }
+.pc-themes__item.is-on { color: #1c1e22; }
+.sw { display: flex; align-items: center; gap: .4em; height: 3.1em; padding-inline: .9em; border-radius: .7em; background: var(--sw); box-shadow: inset 0 0 0 1px rgb(28 30 34 / .1); }
+.pc-themes__item.is-on > .sw { box-shadow: 0 0 0 2px #118866; }
+.sw > i { width: .8em; height: .8em; border-radius: 50%; background: var(--sw-a); }
+.sw > i + i { background: var(--sw-r); }
+.sw--margin { --sw: #1f2022; --sw-a: #5fd4ae; --sw-r: #7fd1b9; }
+.sw--daylight { --sw: #f6f7f9; --sw-a: #118866; --sw-r: #1a7060; }
+.sw--graphite { --sw: #292a2e; --sw-a: #b3bac6; --sw-r: #edb85e; }
+.sw--midnight { --sw: #101a2e; --sw-a: #5ba3ff; --sw-r: #74d3e4; }
+.sw--paper { --sw: #f6f1e7; --sw-a: #bd4f24; --sw-r: #265a88; }
+.sw--clear { --sw: #161618; --sw-a: #55d5ea; --sw-r: #8fe0cf; }
+/* a note's file */
+.ly-collage .pc-file { display: flex; align-items: center; gap: .7em; padding: 2.6cqw 3cqw; background: #fbfcfc; color: #1c1e22; font-family: var(--font-mono); }
+@media (max-width: 1023px) {
+  /* a tablet sets the note across the collage, on the page's two lines, the small pieces under it */
+  .pc-a1, .pc-b1, .pc-c1 { left: 0; top: 0; width: 100%; }
+  .pc-a2, .pc-b3, .pc-c2 { left: auto; right: 0; bottom: 0; }
+  .pc-a3, .pc-b2, .pc-c3 { left: 0; top: auto; bottom: 0; }
+  .pc-b2, .pc-c2 { width: 52%; }
+  .pc-b3, .pc-c3 { width: 44%; }
+  /* the first note keeps its tasks and its budget, so no piece lies on a line of it */
+  .pc-a1 .note__body > :nth-child(n + 10) { display: none; }
+  .hero--triptych .hero__cta .btn { width: auto; min-width: 320px; }
+}
+@media (max-height: 860px) and (min-width: 1024px) {
+  /* a short desktop screen: the first note keeps its tasks and its budget */
+  .pc-a1 .note__body > :nth-child(n + 10) { display: none; }
+}
+@media (max-width: 639px) {
+  /* a phone holds set one, and of it the note: its tasks and its budget */
+  .ly-collage .pc-a2, .ly-collage .pc-a3 { display: none; }
+  /* its nine lines take the height the collage has: 82px of bar and padding, 15.85 lines of text */
+  .ly-collage { container-type: size; }
+  .pc-a1 .note__body { font-size: clamp(13px, (100cqh - 82px) / 15.85, 17px); }
+  .hero--triptych .hero__cta .btn { width: 100%; min-width: 0; }
+}
+
+/* ---- the window section: the notes browser beside the open note, one app window ------------ */
+.window__intro { display: grid; gap: var(--s-4); justify-items: start; }
+.window__intro > p { font-size: var(--t-lead); line-height: 1.5; max-width: 52ch; }
+.app.ui {
+  --u-bg: #1f2022; --u-line: rgb(255 255 255 / .09); --u-r: var(--r-lg);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7);
+  background: var(--u-bg); border-radius: var(--u-r); overflow: hidden;
+  box-shadow: 0 1px 2px rgb(6 82 92 / .12), 0 32px 64px -32px rgb(6 82 92 / .5);
+}
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; container-type: size; }
+/* the open note's text follows the pane's height (its fourteen lines and the title bar; a short pane drops the last block,
+   Quick math, and sizes the ten lines left); the browser drops the rows a short pane cannot hold */
+.app__pane--open .note__body { font-size: clamp(13px, (100cqh - 176px) / 24.8, 18px); }
+@container (max-height: 500px) {
+  .app__pane--open .note__body { font-size: clamp(13px, (100cqh - 170px) / 17.5, 18px); }
+  .app__pane--open .note__body > :nth-child(n + 11) { display: none; }
+}
+@container (max-height: 512px) { .browser__row:nth-child(8) { display: none; } }
+@container (max-height: 447px) { .browser__row:nth-child(7) { display: none; } }
+@container (max-height: 383px) { .browser__row:nth-child(6) { display: none; } }
+@container (max-height: 318px) { .browser__row:nth-child(5) { display: none; } }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+.app > .app__pane--list::after { background: linear-gradient(transparent, #26272a); }
+.browser { container-type: inline-size; display: grid; align-content: start; gap: 2px; height: 100%; padding: 12px; background: #26272a; color: #f3f3f5; font-size: 16px; line-height: 1.35; text-align: left; }
+.browser__search { display: flex; align-items: center; gap: 12px; padding: 12px 14px 20px; border-bottom: 1px solid var(--u-line); color: #a2a3ab; font-size: 17px; }
+.browser__search svg { color: #5fd4ae; }
+.browser__head { padding: 16px 14px 6px; color: #a2a3ab; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+.browser__row { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; }
+.browser__row.is-on { background: rgb(95 212 174 / .14); }
+.browser__meta { color: #a2a3ab; font-size: 14px; }
+.browser__row.is-on > .browser__meta { color: #7fd1b9; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  /* under a desktop width the window is the open note alone */
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; }
+}
+@media (max-width: 639px) { .app.ui { margin-top: var(--s-6); } }
+
+/* ---- the sums table ------------------------------------------------------------------------
+   A result is a button: the pointer draws the selection rectangle a spreadsheet draws round a cell,
+   and a click copies the value at full precision. The install section's command copies the same way. */
+.copyable {
+  min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink);
+  font: 500 17px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; text-align: left; cursor: pointer;
+  transition: box-shadow .15s ease, background-color .15s ease, color .15s ease;
+}
+.copyable:hover { box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--ink); }
+.copyable:active, .copyable.is-copied { background: var(--ink); color: var(--bg); box-shadow: 0 0 0 6px var(--ink); }
+.sums > li, .sums > li:first-child { align-items: center; padding-block: 4px; }
+.sums__line { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: baseline; gap: var(--s-4); }
+.sums__kind { color: var(--muted); font-size: var(--t-label); font-weight: 500; }
+.sums__line > code { font-family: var(--font-mono); font-size: 17px; background: none; padding: 0; color: var(--ink); }
+.sums__result { white-space: nowrap; text-align: right; }
+.sums__status { min-height: 1.5em; margin-top: var(--s-2); font-size: var(--t-small); color: var(--ink); }
+.sums__note { max-width: 60ch; }
+@media (min-width: 640px) {
+  /* the heading and the note over the two lists, the lists on the page's two halves */
+  #math > .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }
+  .math__screen { display: contents; }
+  #math .section-head { grid-area: 1 / 1 / auto / -1; margin-bottom: var(--s-4); }
+  .sums__note { grid-area: 2 / 1 / auto / span 8; margin-bottom: var(--head-gap); font-size: var(--t-lead); line-height: 1.5; }
+  .sums { grid-row: 3; grid-column: span 6; }
+  .sums__status { grid-area: 4 / 1 / auto / -1; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  /* a short desktop screen: the heading and the sixteen sums, closer set */
+  .sums__note { display: none; }
+  #math .section-head { margin-bottom: var(--head-gap); }
+  .sums > li, .sums > li:first-child { padding-block: 1px; }
+}
+@media (max-width: 1023px) {
+  /* each kind over its line */
+  .sums__line { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 639px) {
+  /* two phone screens: the heading and eight sums, then eight more and the note */
+  .sums > li, .sums > li:first-child { padding-block: 8px; }
+  .sums__note { margin-top: var(--s-5); }
+  .sums__line > code, .copyable { font-size: 16px; }
+}
+
+/* ---- the shortcuts: the app's captures, whole inside the moment's frame --------------------- */
+#shortcuts { --h: 2; }
+/* at rest on a phone its four steps hold exactly two screens */
+@media (max-width: 639px) { main > #shortcuts:not(.is-live) { min-height: 200lvh; } }
+/* the h2 stands over both columns, and each capture shows whole on the frame's ground */
+#shortcuts .mo-pc__grid > h2 { grid-column: 1 / -1; }
+#shortcuts .mo-pc__visual--lit { padding: clamp(12px, 2.4vw, 28px); }
+#shortcuts .mo-pc__visual--lit > img { width: 100%; height: auto; max-height: none; aspect-ratio: auto; border-radius: var(--r-sm); }
+@media (max-width: 1023px) {
+  /* at rest on a narrow screen each capture is enlarged on the part its step names, so its text reads */
+  #shortcuts .mo-pc__visual--lit { aspect-ratio: 5 / 3; padding: 0; overflow: hidden; }
+  #shortcuts .mo-pc__visual--lit > img { height: 100%; object-fit: cover; border-radius: 0; }
+  #shortcuts .crop--light > img { object-position: 0 0; transform: scale(1.7); transform-origin: 0 0; }
+  #shortcuts .crop--palette > img { transform: scale(1.5); transform-origin: 50% 45%; }
+  #shortcuts .crop--browser > img { transform: scale(1.3); transform-origin: 50% 60%; }
+  #shortcuts .crop--fit > img { object-position: 0 50%; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* a tablet's four rows hold one screen */
+  #shortcuts .mo-pc__visual--lit { justify-self: end; width: min(280px, 22.5svh); }
+}
+
+/* ---- the feature tiles: a drawn window, cut by its panel, or one of the app's captures -------- */
+/* one panel height for the four tiles, on both screens of the section */
+#features .panel { --p-h: min(420px, 100lvh - 480px); flex: none; height: var(--p-h); }
+#features .card > p { color: var(--ink); }
+.feature { position: relative; overflow: hidden; }
+.feature > .note, .feature > .file { position: absolute; left: var(--s-7); top: var(--s-7); width: min(440px, 100% - 2 * var(--s-7)); height: auto; min-height: calc(100% - var(--s-7) + 2px); border-radius: var(--r-md) var(--r-md) 0 0; overflow: hidden; box-shadow: 0 22px 48px -22px rgb(6 82 92 / .45); }
+.feature > .note > .note__body { font-size: 16px; }
+/* the menu bar's right end with Margin's glyph, and its menu open under it */
+.menubar { position: absolute; inset: 0; display: grid; align-content: start; justify-items: end; font-size: 15px; line-height: 1.3; color: #1c1e22; text-align: left; }
+.menubar__bar { display: flex; justify-content: flex-end; align-items: center; width: 100%; height: 36px; padding-inline: var(--s-7); background: rgb(28 30 34 / .82); }
+.menubar__bar > svg { width: 18px; height: 18px; fill: #f3f3f5; }
+.menubar__bar .is-dim { opacity: .6; }
+.menubar__menu { display: grid; gap: 2px; width: min(300px, 100% - 2 * var(--s-5)); margin: 6px var(--s-5) 0 0; padding: 6px; border-radius: var(--r-sm); background: #fbfcfc; box-shadow: 0 1px 2px rgb(6 82 92 / .12), 0 22px 48px -22px rgb(6 82 92 / .45); }
+.menubar__menu > span { display: flex; justify-content: space-between; gap: 1em; padding: 7px 12px; border-radius: 6px; }
+.menubar__menu kbd { color: #636871; }
+.menubar__menu > .is-on { background: #06525c; color: #f7f9f8; }
+.menubar__last { margin-top: 9px; position: relative; }
+.menubar__last::before { content: ""; position: absolute; inset: -5px 12px auto; border-top: 1px solid rgb(28 30 34 / .12); }
+.feature__shot--settings { object-position: 50% 26%; }
+.file { display: grid; align-content: start; background: #fbfcfc; color: #1c1e22; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; text-align: left; }
+.file__name { padding: 12px 20px; border-bottom: 1px solid rgb(28 30 34 / .1); color: #636871; font-size: 13px; }
+.file__text { display: grid; padding: 16px 20px 24px; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* a tablet stands the tiles two by two on upright panels, a pair to a screen */
+  #features .panel { --p-h: 44svh; }
+}
+@media (max-width: 639px) {
+  #features .panel { --p-h: 180px; }
+  .feature > .note, .feature > .file { left: var(--s-4); top: var(--s-4); width: calc(100% - 2 * var(--s-4)); min-height: calc(100% - var(--s-4) + 2px); }
+  /* a short panel shows the first lines whole and none cut */
+  .feature > .note > .note__body { font-size: 14px; }
+  .feature > .note > .note__body > :nth-child(n + 5), .file__text > :nth-child(n + 5) { display: none; }
+  .menubar { font-size: 13px; }
+  .menubar__bar { height: 28px; padding-inline: var(--s-5); }
+  .menubar__menu { margin-right: var(--s-4); }
+  .menubar__menu { padding: 4px; gap: 1px; }
+  .menubar__menu > span { padding-block: 3px; }
+  .menubar__last { margin-top: 7px; }
+  .menubar__last::before { inset-block-start: -4px; }
+}
+
+/* ---- the footer: a phone drops the page's own section links (its menu has them) and the lede,
+   so the close and the links hold one screen ---- */
+@media (max-width: 639px) { .footer__col--page, .closing__links .footer__lede { display: none; } }
+
+/* ---- install ------------------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  /* the page's split: the head on columns 1 to 5, the questions from the split line (column 7) */
+  #install > .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; align-content: start; }
+  #install .install__head { grid-column: 1 / span 5; }
+  #install .faq { grid-column: 7 / span 6; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .install__head { margin-bottom: var(--s-7); } }
+.install__head { display: grid; gap: var(--s-4); justify-items: start; align-content: start; }
+.install__head > p { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
+.install__file { display: flex; align-items: center; gap: var(--s-4); }
+.install__file > img { flex: none; width: 56px; height: 56px; }
+.quarantine { display: grid; gap: var(--s-2); justify-items: start; margin-top: var(--s-6); max-width: 100%; }
+.quarantine > p { max-width: 40ch; }
+.quarantine > .copyable { max-width: 100%; font-size: 15px; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+.quarantine__status { min-height: 1.5em; font-size: var(--t-small); }

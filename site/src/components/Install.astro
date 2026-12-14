@@ -1,51 +1,52 @@
 ---
 import { config } from '../config';
-import DownloadIcon from './DownloadIcon.astro';
+
 const command = 'xattr -dr com.apple.quarantine /Applications/Margin.app';
 ---
 
-<section class="section" id="install" aria-labelledby="install-title">
+<!-- The wrap's two children are the split's two columns on a desktop (site.css) and, on a phone,
+     the two screens of the section (.g2m). -->
+<section class="section ground-surface g2m" id="install" aria-labelledby="install-h">
   <div class="wrap">
-    <div class="section__body">
-      <div class="section__grid">
-        <div class="section__head">
-          <h2 id="install-title">Download Margin for Mac</h2>
-          <p class="margin-fact" aria-hidden="true">macOS 13+</p>
-          <p>
-            Free. Margin needs a Mac with Apple Silicon and macOS 13 or later. The download is a .zip from
-            the latest release on GitHub.
-          </p>
-          <div class="install__actions">
-            <a class="btn btn--primary" href={config.downloadUrl}><DownloadIcon />Download Margin</a>
-            <span class="install__note">Updates install in place.</span>
-          </div>
-          <p>
-            Margin checks for updates only when you choose Check for Updates… in its menu, never on its own. At launch it fetches
-            new currency rates from frankfurter.dev when its cached ones are over 12 hours old.
-          </p>
-        </div>
-
-        <ol class="steps">
-          <li>
-            <h3>Move Margin.app to Applications</h3>
-            <p>Open the .zip and drag Margin.app into your Applications folder.</p>
-          </li>
-          <li>
-            <h3>Allow Margin to open the first time</h3>
-            <p>
-              Margin is not notarized by Apple yet, so macOS blocks it the first time. Open it once, then go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.
-            </p>
-          </li>
-          <li>
-            <h3>Or clear the quarantine flag in Terminal</h3>
-            <p>This does the same as Open Anyway. Later updates never ask again.</p>
-            <div class="cmd">
-              <pre id="cmd-text" tabindex="0"><code>{command}</code></pre>
-              <button class="btn btn--ghost" type="button" data-copy={command} data-select="cmd-text" data-status="cmd-status">Copy</button>
-            </div>
-            <p class="copy-status" id="cmd-status" role="status"></p>
-          </li>
-        </ol>
+    <div class="install__head">
+      <h2 id="install-h">Questions before you install</h2>
+      <p class="install__file">
+        <img src="/apple-touch-icon.png" width="56" height="56" alt="" loading="lazy" />
+        <span>Margin {config.version} is an {config.downloadSize} zip for Apple silicon Macs on macOS 13 or later.</span>
+      </p>
+      <a class="link" href={`${config.releasesRepo}/releases`}>See every release</a>
+      <div class="quarantine">
+        <p>In Terminal, one command clears the first-launch block instead. Click it to copy it.</p>
+        <button class="copyable" type="button" data-copy={command}>{command}</button>
+        <p class="quarantine__status" role="status" data-copy-status></p>
+      </div>
+    </div>
+    <div class="faq">
+      <div class="faq__item">
+        <h3>How do I install Margin?</h3>
+        <p>Unzip the download and move Margin.app to Applications. Run it from there, so updates install in place.</p>
+      </div>
+      <div class="faq__item">
+        <h3>Why is Margin blocked at first launch?</h3>
+        <p>Apple has not notarized it. Open Margin once, then click Open Anyway in System Settings, Privacy &amp; Security.</p>
+      </div>
+      <div class="faq__item">
+        <h3>Does Margin go online?</h3>
+        <p>
+          For currency rates, when its copy is over 12 hours old, and for a new version, only when you choose Check for
+          Updates.
+        </p>
+      </div>
+      <div class="faq__item">
+        <h3>Where are my notes kept?</h3>
+        <p>As .md files in Application Support. Settings can move them to another folder.</p>
+      </div>
+      <div class="faq__item">
+        <h3>Is Margin free?</h3>
+        <p>
+          Yes. There is no account, the shortcut needs no Accessibility access, and the source is on GitHub under the{' '}
+          {config.license} license.
+        </p>
       </div>
     </div>
   </div>
