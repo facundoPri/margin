@@ -12,16 +12,29 @@ npm --prefix site run build     # writes site/dist
 npm --prefix site run preview   # serves site/dist
 ```
 
-- `src/config.ts` holds the download link, the releases repository and `sourceRepo`. While
-  `sourceRepo` is `null` the page links only to the releases repository. Set it to the code
-  repository's URL to show the "Source on GitHub" links and the open-source wording.
-- The screenshots section reads the README's captures in `docs/screenshots/v0.4/`
-  (`margin-<version>-<shot>.png`: `hero-dark`, `hero-light`, `palette`, `browser`, `theme`,
-  `settings`, `fit`). It shows only the files that exist; Astro converts them to AVIF and WebP at
-  build time. A new capture folder means changing the folder in `src/components/Screens.astro`.
-- `public/_headers` sets the Content Security Policy. Every script and stylesheet is an external
-  file, so the policy allows no inline code. Inline `style` attributes or inline scripts would be
-  blocked: keep styles in `src/styles/global.css`.
+- `src/config.ts` holds the production origin, stable release and source URLs.
+- `src/components/Hero.astro` has an illustrative note with fixed conversions, working tasks,
+  a theme toggle and click-to-copy answers. The website has no calculator or persistent storage.
+- `src/components/Screens.astro` loads public 0.4 captures directly from `docs/screenshots/v0.4/`.
+  Astro generates responsive WebP images. Open a screenshot for the full-resolution PNG.
+- The three original ridge illustrations in `public/` are composed for phone, tablet and desktop.
+  Host Grotesk and JetBrains Mono are local WOFF2 subsets with their licenses in `public/fonts/`.
+  The entrance and line transition use the local motion and moments modules from
+  [Taste](https://github.com/Leonxlnx/taste-skill) 2.5.1, licensed in `public/assets/LICENSE-taste.txt`.
+- `public/_headers` sets the content security policy. Keep scripts, fonts and styles on this origin.
+
+## Isolated comparison build
+
+From `site/`, run the following commands to publish only the comparison Worker.
+
+```sh
+npm run build:codex
+npx wrangler deploy --config wrangler.codex.jsonc
+```
+
+This emits `.wrangler/codex/` with a robots meta tag and an X-Robots-Tag header set to
+`noindex`. The custom domain is `margin-codex.apps.facundopri.com`. The standard build
+still writes to `dist/` and keeps its own indexing policy.
 
 ## Icons and the social image
 
@@ -53,7 +66,7 @@ It needs the Xcode command line tools (swiftc, iconutil) and Google Chrome; set 
 Chrome or Chromium binary if needed. Commit the generated files. The page refers to the icon only
 through these generated files.
 
-## Deploy
+## Production deployment
 
 Wrangler must be logged in to the Cloudflare account once: `npx --prefix site wrangler login`.
 Then, from the repository root:

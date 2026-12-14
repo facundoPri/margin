@@ -1,43 +1,48 @@
 ---
-import { config } from '../config';
-import DownloadIcon from './DownloadIcon.astro';
+import Download from './Download.astro';
+
+const lines = [
+  ['Distance', '12 km in miles', '7.46 mi'],
+  ['Elevation', '750 m in ft', '2,460.63 ft'],
+  ['At the summit', '5 C to F', '41 °F'],
+];
 ---
-
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--centred" data-enter aria-labelledby="headline">
   <div class="wrap">
-    <div class="hero__copy">
-      <h1 id="hero-title" data-enter>A Mac scratchpad that does the math in the margin</h1>
-      <p class="hero__lead" data-enter="1">
-        Write notes in Markdown. Every line that is a calculation gets its answer on the right, and
-        <kbd>⌃⌘N</kbd> brings the window up over any app.
-      </p>
-      <div class="hero__actions" data-enter="2">
-        <a class="btn btn--primary" href={config.downloadUrl}><DownloadIcon />Download Margin</a>
-        <a class="btn btn--ghost" href="#install">Read the install steps</a>
+    <div class="hero-text">
+      <div class="hero__c">
+        <h1 data-enter-whole id="headline">A scratchpad <span class="accent">that adds up.</span></h1>
+        <p class="hero__lead">
+          Press <kbd aria-label="Control Command N">⌃⌘N</kbd> to float a note over any Mac app.
+          Type a calculation and the answer appears on the right.
+        </p>
+        <div class="btn-row"><Download /></div>
+        <p class="requirements">Free &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 13 or later</p>
       </div>
-      <ul class="facts" data-enter="3" aria-label="Requirements">
-        <li>{config.sourceRepo ? `Free and open source (${config.license})` : 'Free'}</li>
-        <li>Apple Silicon</li>
-        <li>macOS 13 or later</li>
-      </ul>
+      <div class="hero__window">
+        <div class="note" role="group" aria-label="Interactive example note">
+          <div class="titlebar">
+            Sunrise hike
+            <button class="light" type="button" hidden aria-pressed="false" aria-label="Light theme for example note" title="Light theme">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <p class="note-heading"><span>#</span> Sunrise hike</p>
+          <label class="task"><input type="checkbox" checked /><span>Charge the headlamps</span></label>
+          <label class="task"><input type="checkbox" /><span>Pack coffee for two</span></label>
+          <div class="calculations">
+            {lines.map(([label, expression, result]) => (
+              <div class="calculation">
+                <span><span class="label">{label}: </span>{expression}</span>
+                <button type="button" class="answer" disabled aria-label={`Copy ${result}`}>{result}</button>
+              </div>
+            ))}
+          </div>
+          <div class="feedback" role="status"></div>
+        </div>
+      </div>
     </div>
-
-    <figure data-ui class="window window--hero" data-enter="2" aria-label="A Margin note with results in the margin">
-      <div class="window__bar" aria-hidden="true">
-        <span class="window__close"></span>
-        <span class="window__title">Lisbon, 4 nights</span>
-      </div>
-      <div class="note">
-        <p class="note__h">Lisbon, 4 nights</p>
-        <p class="task task--done"><span class="task__box" role="img" aria-label="Done"></span><span class="task__text">Book the flights</span></p>
-        <p class="task"><span class="task__box" role="img" aria-label="To do"></span><span class="task__text">Tram 28 tour</span></p>
-        <div class="note__gap"></div>
-        <p class="note__row"><span class="note__line"><span class="note__label">Flights:</span> 2 * 180 EUR</span><span class="note__res">€360.00</span></p>
-        <p class="note__row"><span class="note__line"><span class="note__label">Hotel:</span> 4 * 95 EUR</span><span class="note__res">€380.00</span></p>
-        <p class="note__row"><span class="note__line"><span class="note__label">Food:</span> 4 * 45 EUR</span><span class="note__res">€180.00</span></p>
-        <p class="note__row"><span class="note__line"><span class="note__label">Total:</span> sum</span><span class="note__res note__res--total">€920.00</span></p>
-        <p class="note__row"><span class="note__line type-line"><span class="note__label">Each of us:</span> total / 2</span><span class="note__res type-result">€460.00</span></p>
-      </div>
-    </figure>
   </div>
 </section>

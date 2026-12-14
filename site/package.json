@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:codex": "node build-codex.mjs",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy"
   },

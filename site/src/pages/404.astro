@@ -1,23 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 ---
-
-<Base title="Page not found · Margin" description="This page does not exist on the Margin site." path="/404" noindex>
-  <Header />
-  <main id="main">
-    <section class="hero" aria-labelledby="nf-title">
-      <div class="wrap">
-        <div class="hero__copy">
-          <h1 id="nf-title">No page at this address</h1>
-          <p class="hero__lead">The link may be old or mistyped. Everything about Margin is on the home page.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="/">Go to the home page</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<Base>
+  <main class="missing" id="main">
+    <h1>Page not found</h1>
+    <a class="btn btn--primary" href="/">Return to Margin</a>
   </main>
-  <Footer />
 </Base>
