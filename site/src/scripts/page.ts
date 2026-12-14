@@ -102,3 +102,22 @@ function scheduleHighlight() {
 addEventListener('scroll', scheduleHighlight, { passive: true });
 addEventListener('resize', scheduleHighlight);
 highlight();
+
+// The sample contains the Markdown inputs only. Margin supplies the results.
+const sample = document.querySelector<HTMLElement>('.sample')!;
+const note = sample.querySelector('textarea')!;
+const copyStatus = sample.querySelector('[role=status]')!;
+const copyNote = sample.querySelector('button')!;
+copyNote.hidden = false;
+copyNote.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(note.value);
+    copyStatus.textContent = 'Copied. Paste into a new note.';
+    note.hidden = true;
+  } catch {
+    copyStatus.textContent = 'Select and copy the Markdown below.';
+    note.hidden = false;
+    note.focus();
+    note.select();
+  }
+});

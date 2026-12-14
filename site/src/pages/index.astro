@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Screens from '../components/Screens.astro';
+import Guide from '../components/Guide.astro';
+import Questions from '../components/Questions.astro';
 import Footer from '../components/Footer.astro';
 import { config } from '../config';
 ---
@@ -11,13 +13,17 @@ import { config } from '../config';
       <a class="skip-link" href="#main">Skip to content</a>
       <a class="brand" href="/" aria-current="page"><img src="/margin.svg" width="42" height="42" alt="" />Margin</a>
       <a href="#tour">Tour</a>
+      <a href="#guide">Guide</a>
+      <a href="#faq">FAQ</a>
       <a href="#install">Install</a>
-      <a href={config.sourceRepo}>GitHub ↗</a>
+      <a class="source" href={config.sourceRepo}>GitHub ↗</a>
     </nav>
   </header>
   <main id="main">
     <Hero />
     <Screens />
+    <Guide />
+    <Questions />
   </main>
   <Footer />
   <script is:inline type="module" src="/assets/motion/motion.js"></script>

@@ -19,6 +19,9 @@ npm --prefix site run preview   # serves site/dist
 - `src/components/Screens.astro` loads public 0.4 captures directly from `docs/screenshots/v0.4/`.
   The four sections use ordinary links. JavaScript tracks the current section while scrolling.
   Astro generates responsive WebP images. Open a screenshot for the full-resolution PNG.
+- `src/components/Guide.astro` builds a sample Markdown note from the example inputs. Check the
+  displayed answers with `margin-calc` when editing examples. The FAQ uses native disclosures.
+- Keep the Download buttons linked to `config.downloadUrl` without a pinned tag, version or size.
 - The three original ridge illustrations in `public/` are composed for phone, tablet and desktop.
   Host Grotesk and JetBrains Mono are local WOFF2 subsets with their licenses in `public/fonts/`.
   The hero entrance and button interactions use the local motion module from
