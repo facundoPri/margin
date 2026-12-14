@@ -28,24 +28,10 @@ npm --prefix site run preview   # serves site/dist
   [Taste](https://github.com/Leonxlnx/taste-skill) 2.5.1, licensed in `public/assets/LICENSE-taste.txt`.
 - `public/_headers` sets the content security policy. Keep scripts, fonts and styles on this origin.
 
-## Isolated comparison build
-
-From `site/`, run the following commands to publish only the comparison Worker.
-
-```sh
-npm run build:codex
-npx wrangler deploy --config wrangler.codex.jsonc
-```
-
-This emits `.wrangler/codex/` with a robots meta tag and an X-Robots-Tag header set to
-`noindex`. The custom domain is `margin-codex.apps.facundopri.com`. The standard build
-still writes to `dist/` and keeps its own indexing policy.
-
 ## Icons and the social image
 
-The landing uses a web-only take on the Rule icon in `public/margin.svg` and a pixel-aligned
-favicon in `public/margin-small.svg`. The app bundle, touch icon and social image keep the
-existing artwork. The script below does not generate the two web variants.
+The app and site share the green Rule mark. The site uses the full-bleed variants in
+`public/margin.svg` and `public/margin-small.svg`. Update those by hand if the mark changes.
 
 The app and generated assets use three sources.
 
