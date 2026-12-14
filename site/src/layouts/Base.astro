@@ -26,7 +26,7 @@ const absolute = (p: string) => (config.siteUrl ? new URL(p, config.siteUrl).hre
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141617" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || process.env.ASTRA_PREVIEW === '1') && <meta name="robots" content="noindex" />}
     {config.siteUrl && <link rel="canonical" href={absolute(path)} />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

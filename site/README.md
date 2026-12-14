@@ -67,3 +67,10 @@ npm --prefix site ci && npm --prefix site run deploy
 Custom Domain, https://margin.apps.facundopri.com; its `workers.dev` and preview addresses are
 off. [docs/apps-subdomain.md](../docs/apps-subdomain.md) explains the `apps.facundopri.com` setup.
 `robots.txt` and `sitemap.xml` are generated from `siteUrl` in `src/config.ts`.
+
+## Astra experiment
+
+Run `npm run build:astra` in `site/` to build into `.astro/astra` with a robots meta tag and
+an `X-Robots-Tag` header set to `noindex`. Only this output belongs on the separate preview
+Worker. Publish it with `npx wrangler deploy --config wrangler.astra.jsonc`.
+The regular build and production Worker still use `dist/`.

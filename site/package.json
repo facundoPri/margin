@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "build:astra": "ASTRA_PREVIEW=1 astro build --outDir .astro/astra && printf '\\n/*\\n  X-Robots-Tag: noindex\\n' >> .astro/astra/_headers",
     "deploy": "astro build && wrangler deploy"
   },
   "devDependencies": {
