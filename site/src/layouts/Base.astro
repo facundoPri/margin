@@ -18,7 +18,7 @@ const canonical = new URL('/', config.siteUrl);
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="theme-color" content="#d8e9ea" />
-    {(missing || process.env.MARGIN_PREVIEW === '1') && <meta name="robots" content="noindex" />}
+    {missing && <meta name="robots" content="noindex" />}
     {!missing && <link rel="canonical" href={canonical} />}
     <link rel="preload" href="/fonts/host.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
