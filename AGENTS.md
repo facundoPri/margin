@@ -26,6 +26,7 @@ scripts/bundle.sh                 # dist/Margin.app + zip
 - The calculator never shows noise. A line that does not fully parse returns `None`.
 - Note ids are immutable creation timestamps, and the title is derived from the first line. Writes are atomic.
 - Data lives under `~/Library/Application Support/Margin/` (`MARGIN_HOME` overrides it). Tests must never touch the real directory.
+- The repository is public. Feedback captures and recordings stay out of it; product captures are retaken with invented content as `docs/screenshots/v<version>/margin-<version>-<shot>.png`. `scripts/check-tree.sh` (run in CI) enforces where images go and rejects home-directory paths.
 - The window is `WindowKind::PopUp`, a non-activating `NSPanel` that floats over full-screen Spaces. Show and hide go through `macos::{show_window_fresh, hide_window}`.
 - Views read colors and metrics from `theme.rs` only. Colors come from the active theme (`material::ThemeSpec`) through `tone::Palette::derive`; `theme::set_active` switches them live.
 - AppKit callbacks reach GPUI through an `async_channel` drained by a `cx.spawn` task (see `hotkey.rs`).
