@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import icon from '../../../assets/icon.svg?url';
 import { config } from '../config';
 
 interface Props {
@@ -15,17 +16,14 @@ const absolute = (p: string) => (config.siteUrl ? new URL(p, config.siteUrl).hre
 ---
 
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="page-type" content="software" />
-    <meta name="site-kind" content="software" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141617" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#faf8f1" />
     {(noindex || process.env.ASTRA_PREVIEW === '1') && <meta name="robots" content="noindex" />}
     {config.siteUrl && <link rel="canonical" href={absolute(path)} />}
 
@@ -46,6 +44,28 @@ const absolute = (p: string) => (config.siteUrl ? new URL(p, config.siteUrl).hre
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="/"><img src={icon} width="46" height="46" alt="" />Margin</a>
+      <nav aria-label="Main">
+        <a href="/#math">Math</a>
+        <a href="/#features">Features</a>
+        <a href="/#install">Install</a>
+      </nav>
+      {config.sourceRepo && <a class="source" href={config.sourceRepo}>GitHub <span aria-hidden="true">↗</span></a>}
+    </header>
     <slot />
+    <footer class="wrap">
+      <div>
+        <strong>Margin</strong>
+        <p>Free{config.sourceRepo && ` and open source under the ${config.license} license`}.</p>
+        <p>Inspired by Raycast Notes, Numi and Numbr.</p>
+      </div>
+      <div>
+        {config.sourceRepo && <a href={config.sourceRepo}>Source on GitHub</a>}
+        <a href={config.downloadUrl}>Latest release</a>
+        <a href={`${config.releasesRepo}/releases`}>All releases</a>
+        <p>This site uses no analytics, trackers or cookies.</p>
+      </div>
+    </footer>
   </body>
 </html>

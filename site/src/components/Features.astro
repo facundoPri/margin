@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import note from '../../../docs/screenshots/v0.4/margin-0.4.0-hero-light.png';
+import palette from '../../../docs/screenshots/v0.4/margin-0.4.0-palette.png';
+import browser from '../../../docs/screenshots/v0.4/margin-0.4.0-browser.png';
+import themes from '../../../docs/screenshots/v0.4/margin-0.4.0-settings.png';
+import fit from '../../../docs/screenshots/v0.4/margin-0.4.0-fit.png';
+
+const chapters = [
+  {
+    title: 'Float above any app',
+    image: palette,
+    alt: 'The action panel beside a note, with commands to create, browse and format notes.',
+    text: 'Press ⌃⌘N to show or hide Margin, even in full screen. Use ⌘K for actions and Esc to close a panel or hide the note. Change the global shortcut in Settings. Margin lives in the menu bar, stays out of the Dock and needs no Accessibility access.',
+  },
+  {
+    title: 'Find a note',
+    image: browser,
+    alt: 'The notes browser lists six notes with excerpts.',
+    text: 'Press ⌘P to search titles and text. Pin a favorite or swipe with two fingers to switch notes. Margin saves each note as a plain .md file on your Mac as you type. Choose the folder in Settings. Images you drop in stay beside the note.',
+  },
+  {
+    title: 'Fit the window to your list',
+    image: fit,
+    alt: 'A short window fits three lines of math for a tea order.',
+    text: 'Press ⇧⌘/ for Fit to Content. The window grows with the note until you resize its height by hand. Type - [ ] for a task, then click it or press ⌘↩ to check it off. Drag to reorder or nest tasks with their subtasks.',
+  },
+  {
+    title: 'Choose a theme',
+    image: themes,
+    alt: 'Appearance settings with separate light and dark theme choices and the built-in theme grid.',
+    text: 'Choose from 15 themes, including Nord, Dracula and Catppuccin. Set one for light and one for dark to follow macOS, or stay with either appearance. New Theme copies a theme so you can preview your own colors.',
+  },
+];
+---
+
+<section id="features" class="wrap">
+  <h2>One shortcut away. <kbd aria-label="Control Command N">⌃⌘N</kbd></h2>
+  <div class="chapters">
+    <div class="capture fallback">
+      <Image src={note} alt="The Porto budget in the Daylight theme." width={1200} />
+    </div>
+    {chapters.map(({ title, text, image, alt }, index) => (
+      <details name="feature" open={index === 0}>
+        <summary>{title}</summary>
+        <p>{text}</p>
+        <a class="capture" href={image.src} aria-label={`View full screenshot. ${alt}`}>
+          <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 600px, 90vw" />
+        </a>
+      </details>
+    ))}
+  </div>
+</section>

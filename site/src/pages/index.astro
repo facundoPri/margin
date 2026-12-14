@@ -1,32 +1,66 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import MathSection from '../components/MathSection.astro';
-import Summon from '../components/Summon.astro';
-import Themes from '../components/Themes.astro';
-import Tasks from '../components/Tasks.astro';
-import Screens from '../components/Screens.astro';
-import Install from '../components/Install.astro';
-import Footer from '../components/Footer.astro';
+import DownloadIcon from '../components/DownloadIcon.astro';
+import Example from '../components/Example.astro';
+import Features from '../components/Features.astro';
+import { config } from '../config';
 ---
 
 <Base
-  title="Margin: a Mac scratchpad that does the math in the margin"
-  description="Free floating notes app for Mac. Write in Markdown and every calculation gets its answer in the margin. ⌃⌘N brings it up over any app. Apple Silicon, macOS 13 or later."
+  title="Margin · Notes that do the math on your Mac"
+  description="A free floating scratchpad for Mac. Write in Markdown, check off tasks and see answers beside your calculations. For Apple silicon and macOS 13 or later."
 >
-  <Header />
   <main id="main">
-    <Hero />
-    <MathSection />
-    <Summon />
-    <Themes />
-    <Tasks />
-    <Screens />
-    <Install />
+    <section class="hero">
+      <div class="wrap">
+        <h1>Notes that do <em>the math.<svg viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 15Q122 -2 316 8Q164 6 56 16" />
+        </svg></em></h1>
+        <p>Margin is a floating scratchpad for Mac. Write in Markdown and see each answer in the margin.</p>
+        <a class="button" href={config.downloadUrl}><DownloadIcon />Download for macOS</a>
+        <small>Free · Apple silicon · macOS 13 or later</small>
+        <Example />
+      </div>
+    </section>
+
+    <section id="math" class="wrap split">
+      <div>
+        <h2>What can I calculate?</h2>
+        <p>Write a calculation on its own line. Ordinary text and unfinished sums stay as you typed them. In Margin, click an answer to copy it at full precision.</p>
+        <p>Use <code>sum</code>, <code>avg</code> or <code>count</code> for a block of lines. A heading or a blank line starts a new block.</p>
+      </div>
+      <dl>
+        <div><dt>Percentages</dt><dd>20% of 1,250 <span>250</span></dd></div>
+        <div><dt>Distance</dt><dd>5 km in miles <span>3.11 mi</span></dd></div>
+        <div><dt>Temperature</dt><dd>72 F to C <span>22.22 °C</span></dd></div>
+        <div><dt>Variables</dt><dd>rent = 1200 <span>1,200</span></dd><dd>rent * 12 <span>14,400</span></dd></div>
+      </dl>
+    </section>
+    <Features />
+    <section id="install">
+      <div class="wrap split">
+        <div>
+          <h2>Get Margin for Mac.</h2>
+          <p>Free for Macs with Apple silicon running macOS 13 or later. No account required.</p>
+          <a class="button" href={config.downloadUrl}><DownloadIcon />Download for macOS</a>
+          <small>Version {config.version} · ZIP on GitHub</small>
+        </div>
+        <div class="instructions">
+          <h3>Move Margin to Applications</h3>
+          <p>Unzip the download and drag Margin.app into Applications. Run it from there so updates can install in place.</p>
+          <h3>Approve the first launch</h3>
+          <p>Apple hasn’t notarized Margin, so macOS blocks it the first time. Try opening it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
+          <details>
+            <summary>Prefer Terminal?</summary>
+            <p>To clear the quarantine flag instead, run this once after you move the app.</p>
+            <code>xattr -dr com.apple.quarantine /Applications/Margin.app</code>
+          </details>
+          <details>
+            <summary>When does Margin go online?</summary>
+            <p>Only <strong>Check for Updates…</strong> in the menu bar starts an update check. At launch, Margin fetches ECB currency rates from frankfurter.dev if the saved rates are over 12 hours old. Conversions like <code>100 USD in EUR</code> also work offline.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
-  <Footer />
-  <script>
-    import '../scripts/page.ts';
-  </script>
 </Base>

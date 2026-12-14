@@ -12,13 +12,13 @@ npm --prefix site run build     # writes site/dist
 npm --prefix site run preview   # serves site/dist
 ```
 
-- `src/config.ts` holds the download link, the releases repository and `sourceRepo`. While
+- `src/config.ts` holds the displayed version, the download link, the releases repository and `sourceRepo`. While
   `sourceRepo` is `null` the page links only to the releases repository. Set it to the code
-  repository's URL to show the "Source on GitHub" links and the open-source wording.
-- The screenshots section reads the README's captures in `docs/screenshots/v0.4/`
-  (`margin-<version>-<shot>.png`: `hero-dark`, `hero-light`, `palette`, `browser`, `theme`,
-  `settings`, `fit`). It shows only the files that exist; Astro converts them to AVIF and WebP at
-  build time. A new capture folder means changing the folder in `src/components/Screens.astro`.
+  repository's URL to show the "Source on GitHub" links and the open-source wording. Update the version on each stable release.
+- `src/components/Features.astro` imports the README captures from `docs/screenshots/v0.4/`.
+  Astro builds responsive WebP copies. Update the imports and alt text when the captures change.
+- The annotations use a local Latin subset of Caveat Medium from Fontsource.
+  Its SIL Open Font License is in `public/fonts/Caveat-OFL.txt`.
 - `public/_headers` sets the Content Security Policy. Every script and stylesheet is an external
   file, so the policy allows no inline code. Inline `style` attributes or inline scripts would be
   blocked: keep styles in `src/styles/global.css`.
@@ -50,8 +50,7 @@ site/public/og.png                    1280x640 social image, scripts/og.html
 ```
 
 It needs the Xcode command line tools (swiftc, iconutil) and Google Chrome; set `CHROME` to another
-Chrome or Chromium binary if needed. Commit the generated files. The page refers to the icon only
-through these generated files.
+Chrome or Chromium binary if needed. Commit the generated files. The header also imports the full SVG directly.
 
 ## Deploy
 

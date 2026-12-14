@@ -1,0 +1,53 @@
+---
+const budget = [
+  ['Flights: 2 * 180 EUR', '€360.00'],
+  ['Hotel: 3 * 95 EUR', '€285.00'],
+  ['food = 40 EUR * 3', '€120.00'],
+  ['Total: sum', '€765.00'],
+];
+---
+
+<div class="proof">
+  <div class="annotation tasks" aria-hidden="true">
+    Check it off
+    <svg viewBox="0 0 110 60"><path d="M5 7Q12 52 102 48M90 37L104 48L88 56" /></svg>
+  </div>
+  <div class="note" role="group" aria-label="Example note with interactive tasks and copyable results">
+    <div class="titlebar">Example note</div>
+    <strong>Weekend in Porto</strong>
+    <label><input type="checkbox" checked /><span>Book flights</span></label>
+    <label><input type="checkbox" /><span>Reserve hotel near Ribeira</span></label>
+    <b>Budget</b>
+    {budget.map(([line, answer]) => (
+      <div class="row">
+        <span>{line}</span>
+        <button type="button" data-copy={answer} aria-label={`Copy ${answer}`}>{answer}</button>
+      </div>
+    ))}
+    <div class="hint" aria-hidden="true">Tap a result to copy it</div>
+    <div class="note-status" role="status"></div>
+  </div>
+  <div class="annotation copy" aria-hidden="true">
+    Click to copy
+    <svg viewBox="0 0 110 60"><path d="M101 6Q89 48 6 46M17 35L5 46L19 56" /></svg>
+  </div>
+</div>
+
+<script>
+  const message = document.querySelector<HTMLElement>('.note-status')!;
+  let reset: number;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy!;
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(value);
+        message.textContent = `Copied ${value}`;
+        reset = window.setTimeout(() => { message.textContent = ''; }, 2200);
+      } catch {
+        window.getSelection()?.selectAllChildren(button);
+        message.textContent = 'Select and copy';
+      }
+    });
+  }
+</script>
