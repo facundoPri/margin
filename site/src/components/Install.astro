@@ -1,52 +1,25 @@
 ---
-import { config } from '../config';
-import DownloadIcon from './DownloadIcon.astro';
-const command = 'xattr -dr com.apple.quarantine /Applications/Margin.app';
+import Download from './Download.astro';
 ---
-
-<section class="section" id="install" aria-labelledby="install-title">
-  <div class="wrap">
-    <div class="section__body">
-      <div class="section__grid">
-        <div class="section__head">
-          <h2 id="install-title">Download Margin for Mac</h2>
-          <p class="margin-fact" aria-hidden="true">macOS 13+</p>
-          <p>
-            Free. Margin needs a Mac with Apple Silicon and macOS 13 or later. The download is a .zip from
-            the latest release on GitHub.
-          </p>
-          <div class="install__actions">
-            <a class="btn btn--primary" href={config.downloadUrl}><DownloadIcon />Download Margin</a>
-            <span class="install__note">Updates install in place.</span>
-          </div>
-          <p>
-            Margin checks for updates only when you choose Check for Updates… in its menu, never on its own. At launch it fetches
-            new currency rates from frankfurter.dev when its cached ones are over 12 hours old.
-          </p>
-        </div>
-
-        <ol class="steps">
-          <li>
-            <h3>Move Margin.app to Applications</h3>
-            <p>Open the .zip and drag Margin.app into your Applications folder.</p>
-          </li>
-          <li>
-            <h3>Allow Margin to open the first time</h3>
-            <p>
-              Margin is not notarized by Apple yet, so macOS blocks it the first time. Open it once, then go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.
-            </p>
-          </li>
-          <li>
-            <h3>Or clear the quarantine flag in Terminal</h3>
-            <p>This does the same as Open Anyway. Later updates never ask again.</p>
-            <div class="cmd">
-              <pre id="cmd-text" tabindex="0"><code>{command}</code></pre>
-              <button class="btn btn--ghost" type="button" data-copy={command} data-select="cmd-text" data-status="cmd-status">Copy</button>
-            </div>
-            <p class="copy-status" id="cmd-status" role="status"></p>
-          </li>
-        </ol>
-      </div>
-    </div>
+<div class="install-grid">
+  <div class="install-copy">
+    <img src="/margin.svg" width="82" height="82" alt="" />
+    <h2 id="install-title">Get Margin<br /> for Mac.</h2>
+    <p>Free and open source. Your notes stay on your Mac as plain Markdown files.</p>
+    <Download />
   </div>
-</section>
+  <ol>
+    <li>
+      <strong>Move Margin to Applications</strong>
+      <p>Download the ZIP from the latest release on GitHub. Unzip it and drag Margin into Applications. You’ll need Apple Silicon and macOS 13 or later.</p>
+    </li>
+    <li>
+      <strong>Allow Margin to open</strong>
+      <p>Margin isn’t notarized by Apple. After trying to open it, go to System Settings → Privacy &amp; Security and choose Open Anyway next to Margin.</p>
+    </li>
+    <li>
+      <strong>Bring up a note</strong>
+      <p>Press ⌃⌘N to bring up Margin, even in full screen. Press Esc to hide it. To update, choose Check for Updates… from the menu bar.</p>
+    </li>
+  </ol>
+</div>
