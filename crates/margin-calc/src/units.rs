@@ -1,6 +1,6 @@
 //! Physical units: definitions, name lookup and compound units.
 
-use crate::lexer::{Tok, Token};
+use crate::lexer::{Tok, Token, lower};
 
 /// Exponents of the base dimensions, indexed by the `*_DIM` constants.
 pub(crate) type Dim = [i8; 7];
@@ -278,7 +278,7 @@ fn lookup_name(lower: &str) -> Option<&'static UnitDef> {
 }
 
 fn lookup_word(word: &str) -> Option<(&'static UnitDef, i8)> {
-    lookup_symbol(word).or_else(|| lookup_name(&word.to_lowercase()).map(|d| (d, 1)))
+    lookup_symbol(word).or_else(|| lookup_name(&lower(word)).map(|d| (d, 1)))
 }
 
 /// Matches a unit phrase (`km`, `°C`, `sq ft`, `fl oz`, `nautical miles`)
@@ -299,16 +299,16 @@ pub(crate) fn phrase(src: &str, toks: &[Token], i: usize) -> Option<(Unit, usize
         Tok::Word => {
             let w = word(0)?;
             if let Some(next) = word(1) {
-                let lower = w.to_lowercase();
-                let next_lower = next.to_lowercase();
-                match (lower.as_str(), next_lower.as_str()) {
+                let this = lower(w);
+                let following = lower(next);
+                match (&*this, &*following) {
                     ("fl" | "fluid", "oz" | "ounce" | "ounces") => return def(&FLUID_OUNCE, 1, 2),
                     ("nautical", "mile" | "miles") => return def(&NAUTICAL_MILE, 1, 2),
                     ("sq" | "square" | "cubic" | "cu", _) => {
                         if let Some((d, 1)) = lookup_word(next)
                             && d.dim == LENGTH_DIM
                         {
-                            let pow = if matches!(lower.as_str(), "sq" | "square") {
+                            let pow = if matches!(&*this, "sq" | "square") {
                                 2
                             } else {
                                 3

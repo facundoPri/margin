@@ -1,5 +1,7 @@
 //! Tokenizer: numbers, words and symbols with byte spans into the line.
 
+use std::borrow::Cow;
+
 use crate::currency;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -31,6 +33,18 @@ pub(crate) struct Token {
     pub end: usize,
 }
 
+/// `text` in lower case, copied only when that differs.
+pub(crate) fn lower(text: &str) -> Cow<'_, str> {
+    if text
+        .bytes()
+        .all(|b| b.is_ascii() && !b.is_ascii_uppercase())
+    {
+        Cow::Borrowed(text)
+    } else {
+        Cow::Owned(text.to_lowercase())
+    }
+}
+
 impl Token {
     pub fn text<'s>(&self, src: &'s str) -> &'s str {
         &src[self.start..self.end]
@@ -50,7 +64,7 @@ pub(crate) fn lex(src: &str) -> Option<Vec<Token>> {
         let (tok, end) = if c.is_ascii_digit()
             || (c == '.' && src[start + 1..].starts_with(|d: char| d.is_ascii_digit()))
         {
-            let (value, number_end) = number(src.as_bytes(), start)?;
+            let (value, number_end) = number(src, start)?;
             while chars.next_if(|&(j, _)| j < number_end).is_some() {}
             (Tok::Num(value), number_end)
         } else if c.is_alphabetic() || c == '_' {
@@ -92,7 +106,8 @@ pub(crate) fn lex(src: &str) -> Option<Vec<Token>> {
 
 /// Parses a numeric literal at `start`: `42`, `1,000,000`, `1_000`, `.5`,
 /// `1.5e3`, `0x1F`, `0b101`, `0o17`. Returns the value and the end offset.
-fn number(b: &[u8], start: usize) -> Option<(f64, usize)> {
+fn number(src: &str, start: usize) -> Option<(f64, usize)> {
+    let b = src.as_bytes();
     if b[start] == b'0' {
         let radix = match b.get(start + 1) {
             Some(b'x' | b'X') => 16,
@@ -119,15 +134,15 @@ fn number(b: &[u8], start: usize) -> Option<(f64, usize)> {
     }
 
     let digit = |i: usize| b.get(i).is_some_and(u8::is_ascii_digit);
-    let mut s = String::new();
+    let mut separated = false;
     let mut i = start;
     let mut group = 0;
     let mut grouped = false;
     while let Some(&c) = b.get(i) {
         if c.is_ascii_digit() {
-            s.push(c as char);
             group += 1;
         } else if c == b'_' && i > start && digit(i - 1) && digit(i + 1) {
+            separated = true;
         } else if c == b','
             && (if grouped {
                 group == 3
@@ -140,6 +155,7 @@ fn number(b: &[u8], start: usize) -> Option<(f64, usize)> {
             && !digit(i + 4)
             && b.get(i + 4) != Some(&b'_')
         {
+            separated = true;
             grouped = true;
             group = 0;
         } else {
@@ -148,12 +164,11 @@ fn number(b: &[u8], start: usize) -> Option<(f64, usize)> {
         i += 1;
     }
     if b.get(i) == Some(&b'.') && digit(i + 1) {
-        s.push('.');
         i += 1;
         while let Some(&c) = b.get(i) {
-            if c.is_ascii_digit() {
-                s.push(c as char);
-            } else if !(c == b'_' && digit(i - 1) && digit(i + 1)) {
+            if c == b'_' && digit(i - 1) && digit(i + 1) {
+                separated = true;
+            } else if !c.is_ascii_digit() {
                 break;
             }
             i += 1;
@@ -162,18 +177,19 @@ fn number(b: &[u8], start: usize) -> Option<(f64, usize)> {
     if matches!(b.get(i), Some(b'e' | b'E')) {
         let sign = usize::from(matches!(b.get(i + 1), Some(b'+' | b'-')));
         if digit(i + 1 + sign) {
-            s.push('e');
-            if sign == 1 {
-                s.push(b[i + 1] as char);
-            }
             i += 1 + sign;
             while digit(i) {
-                s.push(b[i] as char);
                 i += 1;
             }
         }
     }
-    Some((s.parse().ok()?, i))
+    let text = &src[start..i];
+    let value = if separated {
+        text.replace([',', '_'], "").parse()
+    } else {
+        text.parse()
+    };
+    Some((value.ok()?, i))
 }
 
 #[cfg(test)]

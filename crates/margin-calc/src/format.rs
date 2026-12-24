@@ -34,7 +34,17 @@ const SMALL: f64 = 1e-4;
 
 pub(crate) fn result(value: &Value, format: Format) -> Option<LineResult> {
     let shown = display(value, format, true)?;
-    let copy = display(value, format, false)?.replace(',', "");
+    // Only a measure is shown shorter than it is copied.
+    let shortened = format == Format::Normal
+        && matches!(value, Value::Qty(q) if !q.unit.is_none() && q.unit.currency().is_none());
+    let mut copy = if shortened {
+        display(value, format, false)?
+    } else {
+        shown.clone()
+    };
+    if copy.contains(',') {
+        copy.retain(|c| c != ',');
+    }
     Some(LineResult {
         display: shown,
         copy,
@@ -87,7 +97,8 @@ fn round_sig(v: f64) -> f64 {
 
 /// Like [`round_sig`], also keeping `decimals` digits after the point.
 fn round_keeping(v: f64, decimals: i32) -> f64 {
-    if v == 0.0 || !v.is_finite() {
+    // Every digit of a whole number below `LARGE` is kept anyway.
+    if v.fract() == 0.0 && v.abs() < LARGE || !v.is_finite() {
         return v;
     }
     let int_digits = v.abs().log10().floor() as i32 + 1;
@@ -152,11 +163,11 @@ fn group(s: &str) -> String {
         .map_or((rest, None), |(i, f)| (i, Some(f)));
     let mut out = String::with_capacity(s.len() + int.len() / 3);
     out.push_str(sign);
-    for (i, c) in int.chars().enumerate() {
-        if i > 0 && (int.len() - i) % 3 == 0 {
-            out.push(',');
-        }
-        out.push(c);
+    let head = (int.len() + 2) % 3 + 1;
+    out.push_str(&int[..head.min(int.len())]);
+    for i in (head..int.len()).step_by(3) {
+        out.push(',');
+        out.push_str(&int[i..i + 3]);
     }
     if let Some(frac) = frac {
         out.push('.');
