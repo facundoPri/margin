@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use crate::lexer::lower;
 use crate::units::Atom;
 
 /// Exchange rates relative to `base` (units of currency per 1 base).
@@ -90,7 +91,7 @@ pub(crate) fn atom(code: &str, rates: &Rates) -> Option<Atom> {
 /// A currency written as a word: an ISO code (`usd`, `EUR`) or a name
 /// (`dollars`, `euros`, `yen`).
 pub(crate) fn word(word: &str, rates: &Rates) -> Option<Atom> {
-    match word.to_lowercase().as_str() {
+    match &*lower(word) {
         "dollar" | "dollars" => return atom("USD", rates),
         "euro" | "euros" => return atom("EUR", rates),
         "yen" => return atom("JPY", rates),
