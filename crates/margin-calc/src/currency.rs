@@ -65,7 +65,7 @@ impl Rates {
             return Some(1.0);
         }
         let rate = *self.rates.get(code)?;
-        (rate.is_finite() && rate > 0.0).then(|| 1.0 / rate)
+        (rate.is_finite() && rate > 0.0).then_some(1.0 / rate)
     }
 }
 
