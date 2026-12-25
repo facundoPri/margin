@@ -1,0 +1,24 @@
+[package]
+name = "margin-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "margin_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+margin-calc.workspace = true
+margin-markdown.workspace = true
+margin-notes.workspace = true
+# The desktop theme modules import their color types from `gpui_kit`.
+gpui_kit = { package = "margin-color", path = "../margin-color" }
+serde.workspace = true
+serde_json.workspace = true
+unicode-segmentation = "1.14"
+jni = { version = "0.21", default-features = false }
+
+[dev-dependencies]
+tempfile.workspace = true

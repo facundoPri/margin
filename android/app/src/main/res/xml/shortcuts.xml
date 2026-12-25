@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/plus"
+        android:shortcutId="new"
+        android:shortcutShortLabel="@string/new_note">
+        <intent
+            android:action="dev.margin.app.NEW_NOTE"
+            android:targetClass="dev.margin.app.MainActivity"
+            android:targetPackage="dev.margin.app" />
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/search"
+        android:shortcutId="search"
+        android:shortcutShortLabel="@string/search_notes">
+        <intent
+            android:action="dev.margin.app.SEARCH"
+            android:targetClass="dev.margin.app.MainActivity"
+            android:targetPackage="dev.margin.app" />
+    </shortcut>
+</shortcuts>

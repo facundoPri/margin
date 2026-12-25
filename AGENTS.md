@@ -11,6 +11,8 @@ Margin is a floating macOS notes scratchpad written in Rust with GPUI (`gpui-kit
   - `workspace.rs` is the root view, `switcher.rs` is the ⌘P notes browser, `swipe.rs` detects swipe gestures, and `macos.rs` is the AppKit boundary.
   - `settings_view.rs` is the ⌘, Settings panel. Its logic lives in pure modules: `theme_list.rs` (theme names), `hotkey.rs` (shortcut validation and live re-registration) and `margin_notes::move_notes` (moving the notes folder).
 
+- `android/`: the Android app (Kotlin and Compose), over `crates/margin-android`, which compiles the desktop's `editor/buffer.rs`, `material.rs` and `tone.rs` by path: keep those three free of GPUI beyond its color types. See `android/README.md`.
+
 ## Commands
 ```sh
 cargo fmt --all

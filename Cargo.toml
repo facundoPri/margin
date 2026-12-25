@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/margin", "crates/margin-calc", "crates/margin-markdown", "crates/margin-notes"]
+members = ["crates/margin", "crates/margin-android", "crates/margin-calc", "crates/margin-color", "crates/margin-markdown", "crates/margin-notes"]
 
 [workspace.package]
 version = "0.4.2"

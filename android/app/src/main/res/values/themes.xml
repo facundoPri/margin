@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The wallpaper shows behind the window; MainActivity blurs and tints it. -->
+    <style name="Theme.Margin" parent="@android:style/Theme.Material.NoActionBar">
+        <!-- Android blurs behind translucent windows only. -->
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#5fd4ae</item>
+    </style>
+</resources>
