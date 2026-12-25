@@ -2,6 +2,8 @@
 
 use std::borrow::Cow;
 
+use crate::lexer::lower;
+
 /// Words that can never be part of a variable name.
 pub(crate) fn is_reserved(lower: &str) -> bool {
     lower == "in" || is_operator_word(lower)
@@ -111,11 +113,11 @@ fn name(text: &str) -> Option<Vec<String>> {
         if !(wordlike || digits) {
             return None;
         }
-        let lower = w.to_lowercase();
+        let lower = lower(w);
         if is_reserved(&lower) {
             return None;
         }
-        words.push(lower);
+        words.push(lower.into_owned());
     }
     (!words.is_empty()).then_some(words)
 }

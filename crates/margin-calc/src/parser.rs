@@ -21,7 +21,7 @@ use crate::Rates;
 use crate::currency;
 use crate::format::Format;
 use crate::functions;
-use crate::lexer::{Tok, Token};
+use crate::lexer::{Tok, Token, lower};
 use crate::line::is_operator_word;
 use crate::units::{self, Atom, LENGTH_DIM, Unit};
 use crate::value::{
@@ -77,12 +77,14 @@ enum Target {
 
 /// Evaluates one line's tokens.
 pub(crate) fn evaluate(src: &str, toks: &[Token], ctx: &Ctx<'_>) -> Option<Outcome> {
-    let depths = depths(toks);
-    let top = |i: usize, w: &str| depths[i] == 0 && word_is(src, toks, i, w);
-
     // `p% of what is x`
+    let mut depth = 0;
     for i in 0..toks.len().saturating_sub(2) {
-        if top(i, "of") && word_is(src, toks, i + 1, "what") && word_is(src, toks, i + 2, "is") {
+        if at_depth(&toks[i], &mut depth) == 0
+            && word_is(src, toks, i, "of")
+            && word_is(src, toks, i + 1, "what")
+            && word_is(src, toks, i + 2, "is")
+        {
             let (p, f1) = full(src, &toks[..i], ctx)?;
             let (x, f2) = full(src, &toks[i + 3..], ctx)?;
             let (Value::Pct(p), Value::Qty(x)) = (p, x) else {
@@ -97,8 +99,14 @@ pub(crate) fn evaluate(src: &str, toks: &[Token], ctx: &Ctx<'_>) -> Option<Outco
     }
 
     // `expr in target`: the first keyword whose right side is a whole target.
-    for i in 1..toks.len() {
-        if !["in", "to", "as", "into"].iter().any(|w| top(i, w)) {
+    let mut depth = 0;
+    for i in 0..toks.len() {
+        if at_depth(&toks[i], &mut depth) != 0
+            || i == 0
+            || !["in", "to", "as", "into"]
+                .iter()
+                .any(|w| word_is(src, toks, i, w))
+        {
             continue;
         }
         let Some((target, tflags)) = parse_target(src, &toks[i + 1..], ctx) else {
@@ -164,19 +172,15 @@ fn outcome(value: Value, format: Format, flags: Flags) -> Option<Outcome> {
     })
 }
 
-fn depths(toks: &[Token]) -> Vec<i32> {
-    let mut depth = 0;
-    toks.iter()
-        .map(|t| {
-            let d = depth;
-            match t.tok {
-                Tok::LParen => depth += 1,
-                Tok::RParen => depth -= 1,
-                _ => {}
-            }
-            d.min(depth)
-        })
-        .collect()
+/// How many parentheses `t` is in, given the `depth` before it, which it updates.
+fn at_depth(t: &Token, depth: &mut i32) -> i32 {
+    let before = *depth;
+    match t.tok {
+        Tok::LParen => *depth += 1,
+        Tok::RParen => *depth -= 1,
+        _ => {}
+    }
+    before.min(*depth)
 }
 
 fn word_is(src: &str, toks: &[Token], i: usize, w: &str) -> bool {
@@ -195,7 +199,7 @@ fn parse_target(src: &str, toks: &[Token], ctx: &Ctx<'_>) -> Option<(Target, Fla
     let first = toks.first()?;
     if toks.len() == 1
         && first.tok == Tok::Word
-        && let Some(f) = Format::from_word(&first.text(src).to_lowercase())
+        && let Some(f) = Format::from_word(&lower(first.text(src)))
     {
         return Some((Target::Format(f), Flags::default()));
     }
@@ -276,7 +280,7 @@ impl<'s, 'c> Parser<'s, 'c> {
     fn operand_start(&self, i: usize) -> bool {
         match self.toks.get(i).map(|t| t.tok) {
             Some(Tok::Num(_) | Tok::LParen | Tok::Currency(_)) => true,
-            Some(Tok::Word) => !is_operator_word(&self.toks[i].text(self.src).to_lowercase()),
+            Some(Tok::Word) => !is_operator_word(&lower(self.toks[i].text(self.src))),
             _ => false,
         }
     }
@@ -403,7 +407,7 @@ impl<'s, 'c> Parser<'s, 'c> {
             Tok::Plus | Tok::Minus | Tok::Star | Tok::Slash | Tok::Caret => true,
             Tok::LParen | Tok::Comma => true,
             Tok::Word => {
-                let lower = prev.text(self.src).to_lowercase();
+                let lower = lower(prev.text(self.src));
                 is_operator_word(&lower) || functions::is_function(&lower)
             }
             _ => false,
@@ -497,7 +501,7 @@ impl<'s, 'c> Parser<'s, 'c> {
             return Some(v);
         }
         let w = self.word_at(self.pos)?;
-        let lower = w.to_lowercase();
+        let lower = lower(w);
         if lower == "root" && self.peek_at(self.pos + 1) != Some(Tok::LParen) {
             // `root 3 27`: the degree, then the radicand.
             self.pos += 1;
@@ -526,7 +530,7 @@ impl<'s, 'c> Parser<'s, 'c> {
                 return functions::call(&lower, &[arg]);
             }
         }
-        let constant = match lower.as_str() {
+        let constant = match &*lower {
             "pi" | "π" => Some(std::f64::consts::PI),
             "tau" | "τ" => Some(std::f64::consts::TAU),
             _ if w == "e" => Some(std::f64::consts::E),
@@ -537,7 +541,7 @@ impl<'s, 'c> Parser<'s, 'c> {
             self.flags.has_value = true;
             return Some(Value::num(c));
         }
-        let aggregate = match lower.as_str() {
+        let aggregate = match &*lower {
             "prev" | "ans" => {
                 self.pos += 1;
                 self.flags.has_value = true;
@@ -656,7 +660,7 @@ fn scale(word: &str) -> Option<f64> {
         "M" => return Some(1e6),
         _ => {}
     }
-    Some(match word.to_lowercase().as_str() {
+    Some(match &*lower(word) {
         "thousand" => 1e3,
         "million" | "mn" => 1e6,
         "billion" | "bn" => 1e9,
