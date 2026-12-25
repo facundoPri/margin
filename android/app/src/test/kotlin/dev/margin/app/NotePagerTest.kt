@@ -79,15 +79,15 @@ class NotePagerTest {
     }
 
     @Test
-    fun `a long level swipe flips in both directions`() {
+    fun `a level swipe flips in both directions`() {
         drag((0.9f to 0.5f) to (0.2f to 0.52f))
-        drag((0.1f to 0.5f) to (0.8f to 0.5f))
+        drag((0.3f to 0.5f) to (0.62f to 0.6f))
         assertEquals(listOf(1, -1), steps)
     }
 
     @Test
     fun `short, slanted, edge and taken back swipes do nothing`() {
-        drag((0.8f to 0.5f) to (0.5f to 0.5f))
+        drag((0.8f to 0.5f) to (0.62f to 0.5f))
         drag((0.9f to 0.3f) to (0.2f to 0.8f))
         drag((0.01f to 0.5f) to (0.9f to 0.5f))
         drag((0.9f to 0.5f) to (0.8f to 0.5f), via = 0.2f)

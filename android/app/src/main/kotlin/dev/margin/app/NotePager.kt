@@ -131,7 +131,7 @@ class NotePager(context: Context, val editor: NoteEditor) : FrameLayout(context)
                 val held = event.eventTime - event.downTime > ViewConfiguration.getLongPressTimeout()
                 if (dy > slop || held || editor.isDragging) {
                     gesture = Gesture.Other
-                } else if (dx > 2 * slop && dx > 3 * dy) {
+                } else if (dx > 1.5f * slop && dx > 2 * dy) {
                     startSwipe(event.x)
                 }
             }
@@ -175,7 +175,7 @@ class NotePager(context: Context, val editor: NoteEditor) : FrameLayout(context)
         val dx = abs(middle(event) - downX)
         val dy = abs((event.getY(0) + event.getY(1)) / 2 - downY)
         val spread = abs(span(event) - downSpan)
-        if (dx > 2 * slop && dx > 2 * dy && dx > 1.5f * spread) startSwipe(middle(event))
+        if (dx > 1.5f * slop && dx > 1.5f * dy && dx > 1.5f * spread) startSwipe(middle(event))
         else if (spread > 2 * slop) gesture = Gesture.Pinch
     }
 
@@ -191,7 +191,7 @@ class NotePager(context: Context, val editor: NoteEditor) : FrameLayout(context)
     }
 
     /** How far a swipe has to go; two fingers are deliberate enough for less. */
-    private val reach get() = width * if (fingers == 2) 0.22f else 0.38f
+    private val reach get() = width * if (fingers == 2) 0.14f else 0.24f
 
     private fun follow(dx: Float) {
         distance = dx
